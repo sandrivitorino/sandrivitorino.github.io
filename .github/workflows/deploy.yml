@@ -1,0 +1,48 @@
+# Publica o portfólio no GitHub Pages a cada envio para a branch main.
+# Antes de publicar, roda os testes e a checagem de pendências: se algo falhar, o site NÃO é atualizado
+# e o GitHub manda um e-mail avisando. O site que está no ar continua o mesmo.
+name: Publicar portfólio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Testes
+        run: npm test
+      - name: Checagem de pendências (itens ocultos bloqueiam a publicação)
+        run: npm run check
+      - name: Monta só os arquivos do site
+        run: |
+          mkdir _site
+          cp -r index.html css js assets _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
