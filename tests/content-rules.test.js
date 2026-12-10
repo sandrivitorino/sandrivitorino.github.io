@@ -66,3 +66,9 @@ test('coverPaths lista capas e ilustração sem repetir', () => {
   assert.ok(paths.includes(CONTENT.pt.hero.illustration.src));
   assert.equal(new Set(paths).size, paths.length);
 });
+
+test('cor do tema que quebraria o CSS é problema', () => {
+  const c = copy();
+  c.theme.light.bg = 'red;}body{display:none';
+  assert.ok(has(validateContent(c), 'theme.light.bg'));
+});

@@ -64,6 +64,7 @@
       var t = content.theme && content.theme[mode];
       themeKeys().forEach(function (k) {
         if (!t || isBlank(t[k])) problems.push('Cor do tema faltando: theme.' + mode + '.' + k);
+        else if (!/^[#a-zA-Z0-9(),.%\s-]+$/.test(t[k])) problems.push('Cor do tema inválida: theme.' + mode + '.' + k);
       });
     });
     return problems;
