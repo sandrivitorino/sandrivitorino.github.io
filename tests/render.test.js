@@ -54,11 +54,6 @@ test('contato sem links visíveis não tem âncoras', () => {
   assert.ok(!R.renderContact({ intro: 'Oi', links: [{ label: 'E-mail', url: '', icon: 'mail', pending: true }] }).includes('<a'));
 });
 
-test('apresentação converte negrito', () => {
-  const L = { ...CONTENT.pt, hero: { ...CONTENT.pt.hero, paragraphs: ['crio **x**'] } };
-  assert.ok(R.renderHero(L).includes('<strong>x</strong>'));
-});
-
 test('experiência esconde tópicos pendentes', () => {
   const html = R.renderExperience(CONTENT.pt.experience);
   assert.ok(!html.includes('[N]'));

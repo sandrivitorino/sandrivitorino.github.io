@@ -11,21 +11,6 @@
     return '<span class="tag' + (extraClass ? ' ' + extraClass : '') + '">' + esc(text) + '</span>';
   }
 
-  function renderHero(L) {
-    var ill = L.hero.illustration;
-    return (
-      '<div class="hero-text">' +
-        '<h2 class="hero-greeting">' + esc(L.hero.greeting) + '</h2>' +
-        L.hero.paragraphs.map(function (p) { return '<p>' + P.richText(p) + '</p>'; }).join('') +
-        '<div class="hero-actions">' +
-          '<a class="btn btn-primary" href="#projects" data-scroll="projects">' + esc(L.ui.viewProjects) + '</a>' +
-          '<a class="btn btn-secondary" href="#contact" data-scroll="contact">' + esc(L.ui.contactMe) + '</a>' +
-        '</div>' +
-      '</div>' +
-      '<figure class="hero-figure"><img src="' + esc(ill.src) + '" alt="' + esc(ill.alt) + '" width="240" height="240"></figure>'
-    );
-  }
-
   // Abas acessíveis: group = "skills" ou "projects"; tabs = [{ id, label, icon }].
   function renderTabs(group, tabs, activeId) {
     return '<div class="tabs" role="tablist" data-tab-group="' + esc(group) + '">' +
@@ -152,7 +137,7 @@
   }
 
   var api = {
-    renderHero: renderHero, renderTabs: renderTabs, renderSkillPanel: renderSkillPanel,
+    renderTabs: renderTabs, renderSkillPanel: renderSkillPanel,
     renderProjectCards: renderProjectCards, renderProjectDetail: renderProjectDetail,
     renderExperience: renderExperience, renderEducation: renderEducation, renderContact: renderContact,
   };

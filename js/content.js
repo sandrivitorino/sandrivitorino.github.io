@@ -124,6 +124,7 @@
         noPublicCode: 'Código em revisão; o repositório ainda é privado.',
         openDetails: 'Ver detalhes',
         languageLabel: 'Idioma',
+        themeToggle: 'Alternar modo claro e escuro',
         tabs: {
           skills: { backend: 'Back-end', frontend: 'Front-end', tools: 'Ferramentas', languages: 'Idiomas' },
           projects: { featured: 'Destaques', all: 'Todos', studies: 'Estudos' },
@@ -275,6 +276,7 @@
         noPublicCode: 'Code under review; the repository is still private.',
         openDetails: 'View details',
         languageLabel: 'Language',
+        themeToggle: 'Switch between light and dark mode',
         tabs: {
           skills: { backend: 'Back-end', frontend: 'Front-end', tools: 'Tools', languages: 'Languages' },
           projects: { featured: 'Featured', all: 'All projects', studies: 'Studies' },

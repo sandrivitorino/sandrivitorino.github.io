@@ -1,24 +1,37 @@
-/* Cores, fontes e medidas do portfólio (estética do Notion em modo escuro). */
+/* Medidas, fontes e cores do portfólio.
+   As cores de cada tema também vêm do content.js (bloco "theme") e o main.js as aplica por cima destas;
+   os valores aqui são o padrão, usados se algo der errado. */
+@font-face { font-family: Hermit; src: url(../assets/fonts/hermit/Hermit-Regular.otf) format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Hermit; src: url(../assets/fonts/hermit/Hermit-Bold.otf) format("opentype"); font-weight: 700; font-display: swap; }
+
 :root {
-  --bg: #191919;
-  --card: #252525;
-  --card-hover: #2c2c2c;
-  --border: #2f2f2f;
-  --text: rgba(255, 255, 255, 0.81);
-  --text-strong: rgba(255, 255, 255, 0.92);
-  --text-muted: rgba(255, 255, 255, 0.46);
-  --tag-bg: rgba(255, 255, 255, 0.09);
-  --focus: rgba(255, 255, 255, 0.5);
+  --mono: Hermit, "JetBrains Mono", Consolas, monospace;
+  --sans: ui-sans-serif, -apple-system, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.36, .64, 1);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --width: 760px;
+}
 
-  --font: ui-sans-serif, -apple-system, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-  --size-title: 40px;
-  --size-h2: 24px;
-  --size-body: 16px;
-  --size-card: 14px;
-  --size-small: 12px;
-
-  --content-width: 708px;
-  --radius-card: 4px;
-  --radius-tag: 3px;
-  --gap-section: 72px;
+[data-theme="dark"] {
+  --bg: #050506; --text: rgba(255,255,255,.74); --strong: #f3f4f6; --muted: rgba(255,255,255,.42);
+  --glass: rgba(255,255,255,.035); --glass-strong: rgba(255,255,255,.07); --glass-border: rgba(255,255,255,.09); --glass-highlight: rgba(255,255,255,.14);
+  --shadow: 0 10px 40px rgba(0,0,0,.6);
+  --blob-a: rgba(70,90,130,.16); --blob-b: rgba(60,110,100,.11); --blob-c: rgba(100,85,130,.11);
+  --btn-bg: #f3f4f6; --btn-text: #050506; --blur: 22px;
+  /* Só no CSS (não editáveis): ilustração, janela de detalhe e fundo sem vidro. */
+  --ill: #e9eaec; --ill-fill: #050506;
+  --sheet: rgba(14,15,17,.82);
+  --glass-solid: #121316;
+}
+[data-theme="light"] {
+  --bg: #eceef2; --text: rgba(20,22,26,.78); --strong: #121316; --muted: rgba(20,22,26,.5);
+  --glass: rgba(255,255,255,.45); --glass-strong: rgba(255,255,255,.7); --glass-border: rgba(255,255,255,.75); --glass-highlight: rgba(255,255,255,.95);
+  --shadow: 0 10px 40px rgba(40,50,70,.12);
+  --blob-a: rgba(140,165,210,.45); --blob-b: rgba(140,200,190,.38); --blob-c: rgba(185,170,215,.38);
+  --btn-bg: #121316; --btn-text: #f3f4f6; --blur: 22px;
+  --ill: #1b1c1f; --ill-fill: #f6f7f9;
+  --sheet: rgba(255,255,255,.7);
+  --glass-solid: #f7f8fa;
 }
