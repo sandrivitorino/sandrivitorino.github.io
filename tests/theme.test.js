@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const CONTENT = require('../js/content.js');
+const CONTENT = require('./fixtures/content-sample.js');
 const { initialTheme, readSavedTheme, saveTheme, themeToCss, THEME_KEYS } = require('../js/theme.js');
 
 test('sem escolha salva, segue o sistema', () => {

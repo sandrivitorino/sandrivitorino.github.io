@@ -37,7 +37,10 @@
     return '<svg class="icon" width="' + px + '" height="' + px + '" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + body + '</svg>';
   }
 
-  var api = { icon: icon };
+  // Nomes oferecidos na galeria do editar.html (o genérico é só a reserva).
+  var ICON_NAMES = Object.keys(PATHS).filter(function (n) { return n !== 'generic'; });
+
+  var api = { icon: icon, ICON_NAMES: ICON_NAMES };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Portfolio = Object.assign(root.Portfolio || {}, api);
 })(this);

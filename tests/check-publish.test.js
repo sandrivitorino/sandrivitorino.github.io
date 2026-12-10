@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { checkPublish } = require('../tools/check-publish.js');
-const CONTENT = require('../js/content.js');
+const CONTENT = require('./fixtures/content-sample.js');
 
 test('conteúdo com item pendente não pode ser publicado', () => {
   const result = checkPublish({ pt: { skills: { tools: [{ name: 'Figma', pending: true }] } } });

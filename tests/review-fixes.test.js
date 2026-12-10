@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const CONTENT = require('../js/content.js');
+const CONTENT = require('./fixtures/content-sample.js');
 const R = require('../js/render.js');
 
 const root = path.join(__dirname, '..');

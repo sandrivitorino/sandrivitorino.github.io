@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const CONTENT = require('../js/content.js');
+const CONTENT = require('./fixtures/content-sample.js');
 const { segments } = require('../js/hero-typing.js');
 
 test('divide o texto em trechos normais e em negrito', () => {

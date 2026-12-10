@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const CONTENT = require('../js/content.js');
+const CONTENT = require('./fixtures/content-sample.js');
 const { serializeContent } = require('../js/content-serialize.js');
 const { validateContent } = require('../js/content-rules.js');
 

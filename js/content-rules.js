@@ -28,6 +28,7 @@
     ['pt', 'en'].forEach(function (lang) {
       var c = content[lang], seen = {};
       need(c.hero, 'greeting', lang + '.hero');
+      if (c.hero && c.hero.illustration) need(c.hero.illustration, 'alt', lang + '.hero.illustration');
       (c.hero && c.hero.paragraphs || []).forEach(function (p, i) { if (isBlank(p)) problems.push('Campo vazio: ' + lang + '.hero.paragraphs[' + i + ']'); });
       Object.keys(c.skills || {}).forEach(function (tab) {
         c.skills[tab].forEach(function (s, i) { if (!s.pending) need(s, 'name', lang + '.skills.' + tab + '[' + i + ']'); });
@@ -38,6 +39,7 @@
         need(p, 'id', w); need(p, 'title', w); need(p, 'summary', w);
         if (seen[p.id]) problems.push('Projeto repetido (' + lang + '): ' + p.id);
         seen[p.id] = true;
+        if (p.cover) { need(p.cover, 'src', w + '.cover'); need(p.cover, 'alt', w + '.cover'); }
         link(p.repoUrl, w + '.repoUrl', false);
         link(p.demoUrl, w + '.demoUrl', false);
       });

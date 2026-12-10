@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const R = require('../js/render.js');
 const { icon } = require('../js/icons.js');
-const CONTENT = require('../js/content.js');
+const CONTENT = require('./fixtures/content-sample.js');
 
 const ui = CONTENT.pt.ui;
 const base = {
@@ -88,4 +88,11 @@ test('item pendente não conta para decidir o banner', () => {
 
 test('sem projetos não quebra', () => {
   assert.ok(!R.renderProjectCards([], ui).includes('project-card'));
+});
+
+test('ICON_NAMES lista os ícones para a galeria do editor', () => {
+  const { ICON_NAMES } = require('../js/icons.js');
+  assert.ok(ICON_NAMES.includes('java'));
+  assert.ok(ICON_NAMES.includes('folder'));
+  assert.ok(!ICON_NAMES.includes('generic'));
 });

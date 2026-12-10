@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const CONTENT = require('../js/content.js');
+const CONTENT = require('./fixtures/content-sample.js');
 const { validateContent, coverPaths } = require('../js/content-rules.js');
 
 const copy = () => JSON.parse(JSON.stringify(CONTENT));
@@ -71,4 +71,13 @@ test('cor do tema que quebraria o CSS é problema', () => {
   const c = copy();
   c.theme.light.bg = 'red;}body{display:none';
   assert.ok(has(validateContent(c), 'theme.light.bg'));
+});
+
+test('capa ou ilustração sem texto alternativo é problema', () => {
+  const c = copy();
+  c.en.projects[0].cover.alt = ' ';
+  assert.ok(has(validateContent(c), 'en.projects[0].cover.alt'));
+  const d = copy();
+  d.pt.hero.illustration.alt = '';
+  assert.ok(has(validateContent(d), 'pt.hero.illustration'));
 });
