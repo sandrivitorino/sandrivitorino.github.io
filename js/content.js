@@ -67,7 +67,7 @@
       ],
       languages: [
         { name: pt ? 'Português (nativo)' : 'Portuguese (native)', icon: 'globe' },
-        { name: pt ? 'Inglês (nível a confirmar)' : 'English (level to confirm)', icon: 'globe', pending: true },
+        { name: pt ? 'Inglês (intermediário)' : 'English (intermediate)', icon: 'globe' },
       ],
     };
   }
@@ -83,6 +83,24 @@
 
   var CONTENT = {
     meta: { name: 'Sandrine Vitorino', githubUrl: GITHUB },
+
+    // Cores do site. O editar.html muda estes valores; "blur" é a força do desfoque do vidro.
+    theme: {
+      dark: {
+        bg: '#050506', text: 'rgba(255,255,255,.74)', strong: '#f3f4f6', muted: 'rgba(255,255,255,.42)',
+        glass: 'rgba(255,255,255,.035)', glassStrong: 'rgba(255,255,255,.07)', glassBorder: 'rgba(255,255,255,.09)', glassHighlight: 'rgba(255,255,255,.14)',
+        shadow: '0 10px 40px rgba(0,0,0,.6)',
+        blobA: 'rgba(70,90,130,.16)', blobB: 'rgba(60,110,100,.11)', blobC: 'rgba(100,85,130,.11)',
+        btnBg: '#f3f4f6', btnText: '#050506', blur: '22px',
+      },
+      light: {
+        bg: '#eceef2', text: 'rgba(20,22,26,.78)', strong: '#121316', muted: 'rgba(20,22,26,.5)',
+        glass: 'rgba(255,255,255,.45)', glassStrong: 'rgba(255,255,255,.7)', glassBorder: 'rgba(255,255,255,.75)', glassHighlight: 'rgba(255,255,255,.95)',
+        shadow: '0 10px 40px rgba(40,50,70,.12)',
+        blobA: 'rgba(140,165,210,.45)', blobB: 'rgba(140,200,190,.38)', blobC: 'rgba(185,170,215,.38)',
+        btnBg: '#121316', btnText: '#f3f4f6', blur: '22px',
+      },
+    },
 
     pt: {
       ui: {
@@ -117,7 +135,7 @@
           'Sou estudante de **Engenharia de Software** (formatura em dezembro de 2026) e crio **sistemas que resolvem problemas reais de pequenos comércios**.',
           'Meu projeto principal, o **Caderninho**, substituiu o caderno de fiado do açougue da minha família: faz as contas, avisa quem vence no dia e cobra pelo WhatsApp em dois toques. Trabalho principalmente com **Java e Spring Boot**.',
         ],
-        illustration: { src: 'assets/img/illustration-placeholder.svg', alt: 'Ilustração em traço de uma pessoa usando notebook', placeholder: true },
+        illustration: { src: 'assets/img/illustration.svg', alt: 'Ilustração em traço de uma pessoa usando notebook', placeholder: false },
       },
       skills: skills('pt'),
       projects: [
@@ -219,7 +237,7 @@
             { text: 'Elaborei o relatório técnico ao fim de cada sessão.' },
             { text: 'Dei suporte de TI ao gabinete da presidência (computadores, impressoras e rede).' },
             { text: 'Cuidei das redes sociais da Câmara e das artes da presidência (Photoshop, Canva, CapCut), além de planilhas e documentos.' },
-            { text: 'Atendi [N] vereadores em cerca de [N] sessões por semana.', pending: true },
+            { text: 'Atendi [N] vereadores nas sessões semanais, toda segunda-feira.', pending: true },
           ],
         },
       ],
@@ -268,7 +286,7 @@
           "I'm a **Software Engineering** student (graduating December 2026) who builds **software that solves real problems for small businesses**.",
           "My main project, **Caderninho**, replaced the paper store-credit notebook at my family's butcher shop: it does the math, flags who is due today, and sends payment reminders over WhatsApp in two taps. I work mainly with **Java and Spring Boot**.",
         ],
-        illustration: { src: 'assets/img/illustration-placeholder.svg', alt: 'Line drawing of a person using a laptop', placeholder: true },
+        illustration: { src: 'assets/img/illustration.svg', alt: 'Line drawing of a person using a laptop', placeholder: false },
       },
       skills: skills('en'),
       projects: [
@@ -370,7 +388,7 @@
             { text: 'Wrote a technical report at the end of each session.' },
             { text: "Provided IT support to the council president's office (computers, printers and network)." },
             { text: "Managed the council's social media and the president's visual materials (Photoshop, Canva, CapCut), plus spreadsheets and documents." },
-            { text: 'Supported [N] council members across about [N] sessions a week.', pending: true },
+            { text: 'Supported [N] council members at the weekly Monday sessions.', pending: true },
           ],
         },
       ],

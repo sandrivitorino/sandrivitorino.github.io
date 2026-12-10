@@ -1,0 +1,68 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const CONTENT = require('../js/content.js');
+const { validateContent, coverPaths } = require('../js/content-rules.js');
+
+const copy = () => JSON.parse(JSON.stringify(CONTENT));
+const has = (problems, text) => problems.some((p) => p.includes(text));
+
+test('o conteúdo atual não tem problemas', () => {
+  assert.deepEqual(validateContent(CONTENT), []);
+});
+
+test('PT e EN com estruturas diferentes é problema, com o caminho', () => {
+  const c = copy();
+  c.en.skills.backend.pop();
+  assert.ok(has(validateContent(c), 'skills.backend'));
+});
+
+test('projeto sem título é problema', () => {
+  const c = copy();
+  c.pt.projects[0].title = '  ';
+  assert.ok(has(validateContent(c), 'projects[0].title'));
+});
+
+test('dois projetos com o mesmo id é problema', () => {
+  const c = copy();
+  c.pt.projects[1].id = c.pt.projects[0].id;
+  c.en.projects[1].id = c.en.projects[0].id;
+  assert.ok(has(validateContent(c), c.pt.projects[0].id));
+});
+
+test('link sem https é problema', () => {
+  const c = copy();
+  c.pt.projects[0].repoUrl = 'http://x';
+  assert.ok(has(validateContent(c), 'projects[0].repoUrl'));
+});
+
+test('link de contato visível com endereço inválido é problema', () => {
+  const c = copy();
+  for (const l of ['pt', 'en']) { c[l].contact.links[0].pending = false; c[l].contact.links[0].url = 'ftp://x'; }
+  assert.ok(has(validateContent(c), 'contact.links[0].url'));
+});
+
+test('link de contato pendente e vazio não é problema', () => {
+  const c = copy();
+  for (const l of ['pt', 'en']) { c[l].contact.links[1].pending = true; c[l].contact.links[1].url = ''; }
+  assert.deepEqual(validateContent(c), []);
+});
+
+test('texto provisório fora de item pendente é problema; dentro, não', () => {
+  const c = copy();
+  c.pt.contact.intro = 'Fale com [N] pessoas';
+  assert.ok(has(validateContent(c), 'pt.contact.intro'));
+  assert.deepEqual(validateContent(copy()), []); // o tópico [N] da Câmara está pendente
+});
+
+test('tema sem uma das chaves é problema', () => {
+  const c = copy();
+  delete c.theme.dark.glassStrong;
+  assert.ok(has(validateContent(c), 'theme.dark.glassStrong'));
+});
+
+test('coverPaths lista capas e ilustração sem repetir', () => {
+  const paths = coverPaths(CONTENT);
+  assert.ok(paths.includes('assets/img/caderninho/hoje.png'));
+  assert.ok(paths.includes(CONTENT.pt.hero.illustration.src));
+  assert.equal(new Set(paths).size, paths.length);
+});

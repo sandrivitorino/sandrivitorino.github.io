@@ -1,0 +1,27 @@
+<!-- Cópia de referência; a página usa a versão inline do index.html, que muda de cor com o tema. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" stroke="#1b1c1f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- cabelo atrás -->
+  <path d="M84 84c-6-30 12-54 38-56 28-2 46 18 44 46-1 14 4 26 10 34-10 4-22 2-30-6" fill="#1b1c1f"/>
+  <path d="M84 84c-4 16-2 30 6 40 6-6 8-16 8-26" fill="#1b1c1f"/>
+  <!-- rosto -->
+  <path d="M96 76c0 26 12 44 30 44s30-18 30-44c0-6-1-11-3-15-12 6-30 8-50 2-4 3-7 8-7 13z" fill="#f6f7f9"/>
+  <!-- franja -->
+  <path d="M98 66c10-14 30-20 52-12" />
+  <!-- óculos -->
+  <rect x="102" y="74" width="20" height="14" rx="6" fill="#f6f7f9"/>
+  <rect x="130" y="74" width="20" height="14" rx="6" fill="#f6f7f9"/>
+  <path d="M122 80h8"/>
+  <!-- sorriso -->
+  <path d="M118 102c5 4 11 4 16 0"/>
+  <!-- pescoço e corpo -->
+  <path d="M120 120v10M132 120v10"/>
+  <path d="M66 232c0-50 26-98 60-98s60 48 60 98" fill="#f6f7f9"/>
+  <path d="M112 134l14 16 14-16"/>
+  <!-- laptop (tampa aberta, vista de frente) -->
+  <path d="M70 156h112l-8 58H78z" fill="#f6f7f9"/>
+  <path d="M60 214h132" stroke-width="4"/>
+  <!-- símbolo de código na tampa -->
+  <path d="M114 178l-8 7 8 7M138 178l8 7-8 7M130 174l-8 22" stroke-width="2.6"/>
+  <!-- mãos -->
+  <path d="M72 210c-4-6-2-12 4-12M180 210c4-6 2-12-4-12"/>
+</svg>
