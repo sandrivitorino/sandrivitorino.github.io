@@ -51,7 +51,8 @@
     if (project.cover) {
       return '<span class="project-cover"><img src="' + esc(project.cover.src) + '" alt="' + esc(project.cover.alt) + '" loading="lazy"></span>';
     }
-    return '<span class="project-cover project-cover--icon">' + P.icon(project.icon, 40) + '</span>';
+    return '<span class="project-cover project-cover--icon" aria-hidden="true">' + P.icon(project.icon, 36) +
+      '<span class="project-cover-label">' + esc(project.title) + '</span></span>';
   }
 
   function projectTags(project, ui) {

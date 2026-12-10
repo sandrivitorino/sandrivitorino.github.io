@@ -1,0 +1,24 @@
+/* Cores, fontes e medidas do portfólio (estética do Notion em modo escuro). */
+:root {
+  --bg: #191919;
+  --card: #252525;
+  --card-hover: #2c2c2c;
+  --border: #2f2f2f;
+  --text: rgba(255, 255, 255, 0.81);
+  --text-strong: rgba(255, 255, 255, 0.92);
+  --text-muted: rgba(255, 255, 255, 0.46);
+  --tag-bg: rgba(255, 255, 255, 0.09);
+  --focus: rgba(255, 255, 255, 0.5);
+
+  --font: ui-sans-serif, -apple-system, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+  --size-title: 40px;
+  --size-h2: 24px;
+  --size-body: 16px;
+  --size-card: 14px;
+  --size-small: 12px;
+
+  --content-width: 708px;
+  --radius-card: 4px;
+  --radius-tag: 3px;
+  --gap-section: 72px;
+}
