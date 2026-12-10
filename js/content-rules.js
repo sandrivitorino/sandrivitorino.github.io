@@ -40,10 +40,16 @@
         if (seen[p.id]) problems.push('Projeto repetido (' + lang + '): ' + p.id);
         seen[p.id] = true;
         if (p.cover) { need(p.cover, 'src', w + '.cover'); need(p.cover, 'alt', w + '.cover'); }
+        (p.decisions || []).forEach(function (d, j) { if (isBlank(d)) problems.push('Campo vazio: ' + w + '.decisions[' + j + ']'); });
         link(p.repoUrl, w + '.repoUrl', false);
         link(p.demoUrl, w + '.demoUrl', false);
       });
-      (c.experience || []).forEach(function (e, i) { need(e, 'org', lang + '.experience[' + i + ']'); need(e, 'role', lang + '.experience[' + i + ']'); });
+      (c.experience || []).forEach(function (e, i) {
+        var w = lang + '.experience[' + i + ']';
+        if (e.pending) return;
+        need(e, 'org', w); need(e, 'role', w);
+        (e.bullets || []).forEach(function (b, j) { if (!b.pending) need(b, 'text', w + '.bullets[' + j + ']'); });
+      });
       (c.education || []).forEach(function (e, i) { need(e, 'title', lang + '.education[' + i + ']'); });
       (c.contact && c.contact.links || []).forEach(function (l, i) {
         if (l.pending) return;

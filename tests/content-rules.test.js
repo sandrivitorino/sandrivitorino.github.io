@@ -81,3 +81,12 @@ test('capa ou ilustração sem texto alternativo é problema', () => {
   d.pt.hero.illustration.alt = '';
   assert.ok(has(validateContent(d), 'pt.hero.illustration'));
 });
+
+test('tópico de experiência ou decisão técnica vazios são problema', () => {
+  const c = copy();
+  c.pt.experience[0].bullets[0].text = '';
+  c.en.projects[0].decisions[0] = ' ';
+  const problems = validateContent(c);
+  assert.ok(has(problems, 'pt.experience[0].bullets[0].text'));
+  assert.ok(has(problems, 'en.projects[0].decisions[0]'));
+});

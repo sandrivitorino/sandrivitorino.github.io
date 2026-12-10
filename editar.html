@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Editar portfólio</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="editor/editor.css">
+</head>
+<body>
+  <!-- Editor do portfólio: só funciona no computador de quem abre. Não altera o site sozinho:
+       ele grava o arquivo js/content.js, que depois é enviado ao GitHub (veja o README). -->
+  <header class="bar">
+    <div class="bar-title">
+      <span class="comment">// editar.html</span>
+      <strong>Editar portfólio</strong>
+    </div>
+    <div class="bar-status" id="status" role="status" aria-live="polite"></div>
+    <div class="bar-actions">
+      <button type="button" class="btn btn-primary" id="save">Salvar</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="problems" id="problems" hidden></div>
+      <form id="form" autocomplete="off" onsubmit="return false"></form>
+    </aside>
+
+    <section class="preview">
+      <div class="preview-bar">
+        <span class="comment">// prévia ao vivo</span>
+        <div class="seg" role="group" aria-label="Idioma da prévia">
+          <button type="button" data-preview-lang="pt" aria-pressed="true">PT</button>
+          <button type="button" data-preview-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <div class="seg" role="group" aria-label="Tema da prévia">
+          <button type="button" data-preview-theme="dark" aria-pressed="true">Escuro</button>
+          <button type="button" data-preview-theme="light" aria-pressed="false">Claro</button>
+        </div>
+      </div>
+      <iframe id="preview" src="index.html?preview=1" title="Prévia do portfólio"></iframe>
+    </section>
+  </div>
+
+  <dialog id="gallery" class="gallery">
+    <div class="gallery-head"><strong>Escolha um ícone</strong><button type="button" class="btn" data-gallery-close>Fechar</button></div>
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </dialog>
+
+  <script src="js/text.js"></script>
+  <script src="js/content-helpers.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/content-rules.js"></script>
+  <script src="js/content-serialize.js"></script>
+  <script src="js/content.js"></script>
+  <script src="editor/editor.js"></script>
+</body>
+</html>
