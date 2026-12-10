@@ -56,6 +56,11 @@
 
   <dialog id="project-detail" class="detail" aria-labelledby="detail-title">
     <div class="detail-bar">
+      <div class="lang-switch lang-switch--inline" role="group" aria-label="Idioma">
+        <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
       <button type="button" class="detail-close" data-close><span aria-hidden="true">✕</span> <span data-ui="close"></span></button>
     </div>
     <div class="detail-body" data-mount="detail"></div>

@@ -53,7 +53,7 @@
     document.documentElement.lang = P.htmlLang(state.lang);
     document.title = C.meta.name + ' · ' + ui.title;
     document.querySelectorAll('[data-ui]').forEach(function (el) { el.textContent = ui[el.getAttribute('data-ui')]; });
-    document.querySelector('.lang-switch').setAttribute('aria-label', ui.languageLabel);
+    document.querySelectorAll('.lang-switch').forEach(function (el) { el.setAttribute('aria-label', ui.languageLabel); });
     document.querySelectorAll('[data-lang]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', String(btn.getAttribute('data-lang') === state.lang));
     });

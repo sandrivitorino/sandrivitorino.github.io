@@ -63,8 +63,7 @@
   function renderProjectCards(projects, ui) {
     return '<div class="project-grid">' +
       P.visible(projects).map(function (p) {
-        return '<button type="button" class="project-card" data-project-id="' + esc(p.id) + '"' +
-          ' aria-label="' + esc(ui.openDetails + ': ' + p.title) + '">' +
+        return '<button type="button" class="project-card" data-project-id="' + esc(p.id) + '">' +
           cover(p) +
           '<span class="project-body">' +
             '<span class="project-title">' + P.icon('folder') + '<span>' + esc(p.title) + '</span></span>' +

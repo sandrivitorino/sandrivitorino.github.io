@@ -107,7 +107,7 @@ strong { color: var(--text-strong); font-weight: 600; }
   font-size: var(--size-card); color: var(--text-strong);
   min-width: 0;
 }
-.skill-card span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.skill-card span { overflow-wrap: anywhere; }
 
 /* ---------- Projetos ---------- */
 .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -185,7 +185,7 @@ strong { color: var(--text-strong); font-weight: 600; }
   overflow: auto;
 }
 .detail::backdrop { background: rgba(0, 0, 0, 0.6); }
-.detail-bar { position: sticky; top: 0; display: flex; justify-content: flex-end; padding: 8px; background: var(--bg); z-index: 1; }
+.detail-bar { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 8px; background: var(--bg); z-index: 1; }
 .detail-close {
   font: inherit; font-size: var(--size-card);
   color: var(--text-muted); background: none; border: 0;
