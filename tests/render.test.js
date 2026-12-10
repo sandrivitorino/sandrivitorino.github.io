@@ -68,3 +68,29 @@ test('experiência esconde tópicos pendentes', () => {
 test('ícone desconhecido cai no genérico', () => {
   assert.ok(icon('nao-existe').startsWith('<svg'));
 });
+
+const many = (n) => Array.from({ length: n }, (_, i) => ({ ...base, id: 'p' + (i + 1) }));
+const bannerIds = (n) => [...R.renderProjectCards(many(n), ui).matchAll(/class="project-card project-card--banner" data-project-id="([^"]+)"/g)].map((m) => m[1]);
+
+test('o primeiro projeto vira banner; com 3, só ele', () => {
+  assert.deepEqual(bannerIds(1), ['p1']);
+  assert.deepEqual(bannerIds(3), ['p1']);
+});
+
+test('com 2 projetos, o segundo sobraria sozinho: os dois viram banner', () => {
+  assert.deepEqual(bannerIds(2), ['p1', 'p2']);
+});
+
+test('se sobra um sozinho no fim, ele também vira banner', () => {
+  assert.deepEqual(bannerIds(4), ['p1', 'p4']);
+  assert.deepEqual(bannerIds(16), ['p1', 'p16']);
+});
+
+test('item pendente não conta para decidir o banner', () => {
+  const list = many(4); list[3].pending = true;
+  assert.deepEqual([...R.renderProjectCards(list, ui).matchAll(/project-card--banner" data-project-id="([^"]+)"/g)].map((m) => m[1]), ['p1']);
+});
+
+test('sem projetos não quebra', () => {
+  assert.ok(!R.renderProjectCards([], ui).includes('project-card'));
+});

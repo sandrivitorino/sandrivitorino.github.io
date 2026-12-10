@@ -62,8 +62,15 @@
 
   function renderProjectCards(projects, ui) {
     return '<div class="project-grid">' +
-      P.visible(projects).map(function (p) {
-        return '<button type="button" class="project-card" data-project-id="' + esc(p.id) + '">' +
+      (function (list) {
+        // O primeiro vira banner; se, depois dele, sobrar um sozinho no fim, esse também vira (sem buraco na grade).
+        return list.map(function (p, i) {
+          var banner = i === 0 || (i === list.length - 1 && (list.length - 1) % 2 === 1);
+          return [p, banner];
+        });
+      })(P.visible(projects)).map(function (pair) {
+        var p = pair[0];
+        return '<button type="button" class="project-card' + (pair[1] ? ' project-card--banner' : '') + '" data-project-id="' + esc(p.id) + '">' +
           cover(p) +
           '<span class="project-body">' +
             '<span class="project-title">' + P.icon('folder') + '<span>' + esc(p.title) + '</span></span>' +
