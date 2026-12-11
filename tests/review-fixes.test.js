@@ -92,13 +92,13 @@ test('abas que não cabem deslizam com o dedo, mostram que tem mais e centraliza
   assert.ok(main.includes('function updateFades(') && main.includes('function centerActive('));
 });
 
-test('Claude Code e ChatGPT têm ícones diferentes (estrela e balão de conversa)', () => {
+test('Claude Code e ChatGPT têm ícones diferentes (estrela e símbolo da OpenAI)', () => {
   const c = require('../js/content.js');
   for (const lang of ['pt', 'en']) {
     const tools = c[lang].skills.tools;
     assert.equal(tools.find((t) => t.name === 'Claude Code').icon, 'sparkle');
-    assert.equal(tools.find((t) => t.name === 'ChatGPT').icon, 'chat');
+    assert.equal(tools.find((t) => t.name === 'ChatGPT').icon, 'openai');
   }
   const { ICON_NAMES } = require('../js/icons.js');
-  assert.ok(ICON_NAMES.includes('sparkle') && ICON_NAMES.includes('chat'));
+  assert.ok(ICON_NAMES.includes('sparkle') && ICON_NAMES.includes('openai'));
 });
