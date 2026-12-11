@@ -7,7 +7,8 @@
     return root.Portfolio.THEME_KEYS;
   };
 
-  var PLACEHOLDER = /TODO|\[N\]|lorem/;
+  // TODO só em maiúsculas e como palavra inteira ("todo dia" e "TODOS" são texto normal).
+  var PLACEHOLDER = /\bTODO\b|\[N\]|\b[Ll]orem\b/;
   var LINK = /^(https:\/\/|mailto:)\S+$/;
 
   function isBlank(value) { return typeof value !== 'string' || value.trim() === ''; }
@@ -30,6 +31,12 @@
       need(c.hero, 'greeting', lang + '.hero');
       if (c.hero && c.hero.illustration) need(c.hero.illustration, 'alt', lang + '.hero.illustration');
       (c.hero && c.hero.paragraphs || []).forEach(function (p, i) { if (isBlank(p)) problems.push('Campo vazio: ' + lang + '.hero.paragraphs[' + i + ']'); });
+      (function walkUi(node, at) {
+        Object.keys(node || {}).forEach(function (k) {
+          if (typeof node[k] === 'string') { if (isBlank(node[k])) problems.push('Campo vazio: ' + at + '.' + k); }
+          else if (node[k] && typeof node[k] === 'object') walkUi(node[k], at + '.' + k);
+        });
+      })(c.ui, lang + '.ui');
       Object.keys(c.skills || {}).forEach(function (tab) {
         c.skills[tab].forEach(function (s, i) { if (!s.pending) need(s, 'name', lang + '.skills.' + tab + '[' + i + ']'); });
       });
@@ -37,7 +44,8 @@
         var w = lang + '.projects[' + i + ']';
         if (p.pending) return;
         need(p, 'id', w); need(p, 'title', w); need(p, 'summary', w);
-        if (seen[p.id]) problems.push('Projeto repetido (' + lang + '): ' + p.id);
+        if (!isBlank(p.id) && !/^[A-Za-z0-9_-]+$/.test(p.id)) problems.push('Identificador só com letras, números, hífen e _ (sem espaços nem acentos): ' + w + '.id');
+        if (seen[p.id]) problems.push('Projeto repetido (' + lang + '): ' + w + '.id');
         seen[p.id] = true;
         if (p.cover) { need(p.cover, 'src', w + '.cover'); need(p.cover, 'alt', w + '.cover'); }
         (p.decisions || []).forEach(function (d, j) { if (isBlank(d)) problems.push('Campo vazio: ' + w + '.decisions[' + j + ']'); });

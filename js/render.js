@@ -7,6 +7,9 @@
     : root.Portfolio;
   var esc = P.escapeHtml;
 
+  // Só links https:// e mailto: viram href; qualquer outro (javascript:, data:...) é descartado.
+  function safeUrl(url) { return typeof url === 'string' && /^(https:\/\/|mailto:)/i.test(url) ? url : null; }
+
   function tag(text, extraClass) {
     return '<span class="tag' + (extraClass ? ' ' + extraClass : '') + '">' + esc(text) + '</span>';
   }
@@ -88,13 +91,14 @@
       parts.push(section(ui.stack, '<div class="tags">' + project.stack.map(function (s) { return tag(s); }).join('') + '</div>'));
     }
     var links = '';
-    if (project.repoUrl) {
-      links += '<a class="btn btn-secondary" href="' + esc(project.repoUrl) + '" target="_blank" rel="noopener">' + P.icon('github') + '<span>' + esc(ui.codeLink) + '</span></a>';
+    var repoUrl = safeUrl(project.repoUrl), demoUrl = safeUrl(project.demoUrl);
+    if (repoUrl) {
+      links += '<a class="btn btn-secondary" href="' + esc(repoUrl) + '" target="_blank" rel="noopener">' + P.icon('github') + '<span>' + esc(ui.codeLink) + '</span></a>';
     }
-    if (project.demoUrl) {
-      links += '<a class="btn btn-secondary" href="' + esc(project.demoUrl) + '" target="_blank" rel="noopener">' + P.icon('external') + '<span>' + esc(ui.demoLink) + '</span></a>';
+    if (demoUrl) {
+      links += '<a class="btn btn-secondary" href="' + esc(demoUrl) + '" target="_blank" rel="noopener">' + P.icon('external') + '<span>' + esc(ui.demoLink) + '</span></a>';
     }
-    if (!project.repoUrl) links = '<p class="muted">' + esc(ui.noPublicCode) + '</p>' + links;
+    if (!repoUrl) links = '<p class="muted">' + esc(ui.noPublicCode) + '</p>' + links;
     parts.push('<div class="detail-links">' + links + '</div>');
     return parts.join('');
   }
@@ -127,7 +131,7 @@
   }
 
   function renderContact(contact) {
-    var links = P.visible(contact.links).filter(function (l) { return l.url; });
+    var links = P.visible(contact.links).filter(function (l) { return safeUrl(l.url); });
     return '<p>' + esc(contact.intro) + '</p>' +
       (links.length
         ? '<div class="contact-links">' + links.map(function (l) {

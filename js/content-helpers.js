@@ -42,6 +42,8 @@
   function sameShape(a, b) {
     var diffs = [];
     function walk(x, y, path) {
+      // Campo opcional: texto num idioma e vazio (null) no outro é aceito; a página só mostra o que tem texto.
+      if ((x === null && typeof y === 'string') || (y === null && typeof x === 'string')) return;
       if (kind(x) !== kind(y)) { diffs.push(path); return; }
       if (Array.isArray(x)) {
         if (x.length !== y.length) { diffs.push(path); return; }

@@ -52,3 +52,7 @@ test('sameShape aponta diferença de tipo e aceita árvores iguais', () => {
   assert.ok(sameShape({ a: 'x' }, { a: 1 }).includes('a'));
   assert.deepEqual(sameShape({ a: [{ b: 'x' }], c: null }, { a: [{ b: 'y' }], c: null }), []);
 });
+
+test('campo opcional preenchido em um idioma e vazio (null) no outro não muda a estrutura', () => {
+  assert.deepEqual(sameShape({ a: null, b: 'x' }, { a: 'texto', b: null }), []);
+});

@@ -81,6 +81,7 @@
   // desce e escreve o 2º. O 2º parágrafo inteiro (invisível) segura o espaço, então nada pula.
   var hero = {
     greet: document.querySelector('[data-hero="greet"]'),
+    greetGhost: document.querySelector('[data-hero="greet-ghost"]'),
     p1: document.querySelector('[data-hero="p1"]'),
     ghost: document.querySelector('[data-hero="ghost"]'),
     live: document.querySelector('[data-hero="live"]'),
@@ -102,6 +103,8 @@
       L().hero.paragraphs.map(function (p) { return '<p>' + P.richText(p) + '</p>'; }).join('');
     mount('hero-alt').textContent = L().hero.illustration.alt;
     // O "slot" invisível no fim reserva a largura do cursor: ele pode pousar ali sem empurrar a linha.
+    hero.greetGhost.textContent = t.greeting;
+    hero.greetGhost.insertAdjacentHTML('beforeend', CARET_SLOT);
     hero.p1.innerHTML = P.richText(t.p1) + CARET_SLOT;
     hero.ghost.innerHTML = P.richText(t.p2) + CARET_SLOT;
     return t;
@@ -149,6 +152,7 @@
     placeCaret('p1');
     await sleep(1400);
     if (run !== hero.run) return;
+    if (!t.p2) return; // sem 2º parágrafo: o cursor fica piscando no fim do 1º
     // Desce e escreve o 2º parágrafo.
     hero.caret.classList.add('typing');
     placeCaret('live');
@@ -349,7 +353,10 @@
   // ---------- Prévia do editor ----------
   if (preview) {
     window.addEventListener('message', function (event) {
+      // Só o editar.html (aberto do próprio computador ou do mesmo endereço) pode mandar conteúdo.
+      // Outro site que coloque esta página num iframe é ignorado.
       if (event.source !== window.parent) return;
+      if (window.location.protocol !== 'file:' && event.origin !== window.location.origin) return;
       var data = event.data;
       if (!data || data.type !== 'portfolio-content' || !data.content) return;
       C = data.content;

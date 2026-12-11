@@ -26,7 +26,7 @@ test('dois projetos com o mesmo id é problema', () => {
   const c = copy();
   c.pt.projects[1].id = c.pt.projects[0].id;
   c.en.projects[1].id = c.en.projects[0].id;
-  assert.ok(has(validateContent(c), c.pt.projects[0].id));
+  assert.ok(has(validateContent(c), 'Projeto repetido (pt): pt.projects[1].id'));
 });
 
 test('link sem https é problema', () => {
@@ -89,4 +89,24 @@ test('tópico de experiência ou decisão técnica vazios são problema', () => 
   const problems = validateContent(c);
   assert.ok(has(problems, 'pt.experience[0].bullets[0].text'));
   assert.ok(has(problems, 'en.projects[0].decisions[0]'));
+});
+
+test('palavras em maiúsculas como TODOS não são texto provisório; TODO sozinho é', () => {
+  const c = copy();
+  c.pt.ui.tabs.projects.all = 'TODOS';
+  assert.deepEqual(validateContent(c), []);
+  c.pt.contact.intro = 'TODO: escrever';
+  assert.ok(has(validateContent(c), 'pt.contact.intro'));
+});
+
+test('identificador de projeto sem espaços, aspas ou acentos', () => {
+  const c = copy();
+  c.pt.projects[0].id = c.en.projects[0].id = 'Meu "projeto"';
+  assert.ok(has(validateContent(c), 'pt.projects[0].id'));
+});
+
+test('texto de botão ou título da interface vazio é problema', () => {
+  const c = copy();
+  c.en.ui.tabs.skills.tools = ' ';
+  assert.ok(has(validateContent(c), 'en.ui.tabs.skills.tools'));
 });

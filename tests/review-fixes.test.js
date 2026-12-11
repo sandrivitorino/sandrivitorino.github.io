@@ -24,3 +24,13 @@ test('card de projeto não esconde o resumo do leitor de tela', () => {
   const base = CONTENT.pt.projects[0];
   assert.ok(!R.renderProjectCards([base], CONTENT.pt.ui).includes('aria-label'));
 });
+
+test('saudação também tem o espaço reservado (nada pula se ela quebrar a linha)', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.ok(html.includes('data-hero="greet-ghost"'));
+});
+
+test('prévia do editor só aceita conteúdo do próprio endereço ou de arquivo local', () => {
+  const main = fs.readFileSync(path.join(root, 'js', 'main.js'), 'utf8');
+  assert.ok(main.includes("event.origin !== window.location.origin"));
+});

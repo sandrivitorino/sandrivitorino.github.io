@@ -25,14 +25,14 @@ Você só precisa do **Chrome ou do Edge** no computador.
 5. "**Oculto (pendente)**" esconde um item do site (por exemplo, algo que você ainda vai confirmar).
 6. Clique em **Salvar** (canto superior direito).
    - Na primeira vez, o navegador pergunta qual pasta usar: escolha a **pasta do portfólio** (a que tem o `index.html`) e permita editar. O editor grava o arquivo `js/content.js`.
-   - Se o navegador não tiver essa opção, o editor **baixa** um `content.js`: coloque-o dentro da pasta **`js`** do portfólio, substituindo o antigo.
+   - Se o navegador não tiver essa opção, o editor **baixa** um `content.js`: coloque-o dentro da pasta **`js`** do portfólio, substituindo o antigo. Se ele chegar com outro nome, como `content (1).js`, **renomeie para `content.js`**: com outro nome, o site não muda.
 7. Se algo estiver errado (um título vazio, um link sem `https://`), o editor mostra uma lista em vermelho e **não deixa salvar**. Clique no aviso para ir direto ao campo.
 
 > Fechou o editor sem salvar? Nada muda. O site só muda quando você salva **e** publica.
 
 ### Imagens (capas de projeto)
 
-Coloque a imagem numa pasta dentro de `assets/img/` (por exemplo `assets/img/worklog/tela.png`) e escreva esse caminho no campo **Capa** do projeto. Ao publicar, envie a imagem também (passo 2.3).
+Coloque a imagem numa pasta dentro de `assets/img/` (por exemplo `assets/img/worklog/tela.png`) e escreva esse caminho no campo **Capa** do projeto, **com o nome exatamente igual**, maiúsculas e minúsculas incluídas (`tela.PNG` é diferente de `tela.png` no site publicado). O editor confere isso ao salvar. Ao publicar, **envie a imagem primeiro** e depois o `content.js` (passo 2.4).
 
 ## 2. Publicar (depois de salvar)
 
@@ -42,7 +42,7 @@ O site atualiza sozinho quando o arquivo novo chega ao GitHub.
 2. Clique na pasta **`js`**. *(Importante: o arquivo precisa ir para dentro da pasta `js`. Se enviar na página inicial do repositório, o site não muda.)*
 3. Clique em **Add file → Upload files**.
 4. Arraste o arquivo **`content.js`** da pasta `js` do seu computador.
-   - Mudou ou adicionou uma imagem? Envie também, na pasta certa (por exemplo, entre em `assets/img/worklog` antes de enviar).
+   - Mudou ou adicionou uma imagem? **Envie a imagem antes**, na pasta certa (por exemplo, entre em `assets/img/worklog`, envie e faça o *Commit*), e só depois o `content.js`. Na ordem contrária, o GitHub não encontra a imagem, manda um e-mail de erro e só publica quando a imagem chegar.
 5. Em baixo, clique em **Commit changes**.
 6. Espere uns 2 minutos e abra o site. Para acompanhar, clique na aba **Actions** do repositório: bolinha verde = publicado.
 

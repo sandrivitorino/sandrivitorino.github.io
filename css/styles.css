@@ -79,10 +79,12 @@ a { color: inherit; }
 
 /* ---------- Apresentação ---------- */
 .hero { display: grid; grid-template-columns: 1fr 230px; gap: 28px; align-items: center; padding: 32px; }
-.greet { font-family: var(--mono); font-weight: 700; font-size: 24px; color: var(--strong); margin: 0 0 12px; min-height: 1.4em; }
+.greet { display: grid; font-family: var(--mono); font-weight: 700; font-size: 24px; color: var(--strong); margin: 0 0 12px; }
+.greet > span { grid-area: 1 / 1; }
+.greet .ghost { visibility: hidden; }
 .typed p { margin: 0 0 12px; }
 .typed strong { font-family: var(--mono); font-weight: 700; color: var(--strong); }
-/* 2º parágrafo: o texto inteiro (invisível) segura o espaço; a escrita acontece por cima. Nada pula. */
+/* Saudação e 2º parágrafo: o texto inteiro (invisível) segura o espaço; a escrita acontece por cima. Nada pula. */
 .p2 { display: grid; }
 .p2 > span { grid-area: 1 / 1; }
 .p2 .ghost { visibility: hidden; }

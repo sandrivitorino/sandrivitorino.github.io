@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
+const { existsExact } = require('../tools/files.js');
 const path = require('node:path');
 const CONTENT = require('../js/content.js');
 const { sameShape } = require('../js/content-helpers.js');
@@ -17,5 +17,5 @@ test('o conteúdo cumpre as regras permanentes', () => {
 });
 
 test('toda capa e a ilustração existem na pasta', () => {
-  for (const src of coverPaths(CONTENT)) assert.ok(fs.existsSync(path.join(root, src)), 'Arquivo não encontrado: ' + src);
+  for (const src of coverPaths(CONTENT)) assert.ok(existsExact(root, src), 'Arquivo não encontrado (confira maiúsculas e minúsculas): ' + src);
 });

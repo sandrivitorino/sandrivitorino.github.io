@@ -379,8 +379,11 @@
 
   // ---------- Validação e status ----------
   function findField(path) {
+    if (!path) return null;
     var el = form.querySelector('[data-where="' + path + '"]') || form.querySelector('[data-where-en="' + path + '"]');
     if (el) return el;
+    // Mensagens que não dizem o idioma (ex.: "PT e EN estão diferentes em: projects[2].result").
+    if (!/^(pt|en|theme|meta)[.[]/.test(path)) return findField('pt.' + path) || findField('en.' + path);
     var all = form.querySelectorAll('[data-where],[data-where-en]');
     for (var i = 0; i < all.length; i++) {
       var w = all[i].getAttribute('data-where') || '', we = all[i].getAttribute('data-where-en') || '';
@@ -473,19 +476,30 @@
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
     dirty = false;
-    lastSaveNote = '<span class="ok">Arquivo baixado.</span> Coloque o content.js na pasta <b>js</b> do portfólio, substituindo o antigo.';
+    lastSaveNote = '<span class="ok">Arquivo baixado.</span> Coloque-o na pasta <b>js</b> do portfólio, substituindo o antigo. ' +
+      '<span class="warn">O nome tem que ser exatamente content.js: se o navegador baixou como "content (1).js", renomeie antes.</span>';
     refresh();
   }
 
+  // Confere o nome EXATO de cada imagem (maiúsculas incluídas): o Windows aceita "foto.jpg" para "foto.JPG",
+  // mas o site publicado não, e a imagem sumiria.
+  async function namesIn(dir) {
+    var names = [];
+    for await (var name of dir.keys()) names.push(name);
+    return names;
+  }
   async function missingFiles(paths) {
     var missing = [];
     for (var i = 0; i < paths.length; i++) {
       var parts = paths[i].split('/');
+      var h = dirHandle, ok = true;
       try {
-        var h = dirHandle;
-        for (var k = 0; k < parts.length - 1; k++) h = await h.getDirectoryHandle(parts[k]);
-        await h.getFileHandle(parts[parts.length - 1]);
-      } catch (e) { missing.push(paths[i]); }
+        for (var k = 0; k < parts.length && ok; k++) {
+          if ((await namesIn(h)).indexOf(parts[k]) === -1) ok = false;
+          else if (k < parts.length - 1) h = await h.getDirectoryHandle(parts[k]);
+        }
+      } catch (e) { ok = false; }
+      if (!ok) missing.push(paths[i]);
     }
     return missing;
   }
@@ -511,13 +525,18 @@
         refresh();
         return;
       }
+      var missing = await missingFiles(P.coverPaths(data));
+      if (missing.length) {
+        lastSaveNote = '<span class="bad">Não salvei: imagem não encontrada com esse nome exato (confira maiúsculas e minúsculas): ' +
+          esc(missing.join(', ')) + '</span>';
+        refresh();
+        return;
+      }
       var w = await file.createWritable();
       await w.write(text);
       await w.close();
       dirty = false;
-      var missing = await missingFiles(P.coverPaths(data));
-      lastSaveNote = '<span class="ok">Salvo em js/content.js.</span> Agora envie esse arquivo ao GitHub (veja o README).' +
-        (missing.length ? ' <span class="bad">Imagem não encontrada: ' + esc(missing.join(', ')) + '</span>' : '');
+      lastSaveNote = '<span class="ok">Salvo em js/content.js.</span> Agora envie esse arquivo ao GitHub (veja o README).';
       refresh();
     } catch (e) {
       if (e && e.name === 'AbortError') return; // fechou a janela de escolher pasta

@@ -96,3 +96,11 @@ test('ICON_NAMES lista os ícones para a galeria do editor', () => {
   assert.ok(ICON_NAMES.includes('folder'));
   assert.ok(!ICON_NAMES.includes('generic'));
 });
+
+test('link que não é https:// nem mailto: nunca vira href', () => {
+  const contact = R.renderContact({ intro: 'oi', links: [{ label: 'X', url: 'javascript:alert(1)', icon: 'globe' }] });
+  assert.ok(!contact.includes('javascript:'));
+  const detail = R.renderProjectDetail({ ...base, repoUrl: 'javascript:alert(1)', demoUrl: 'data:text/html,x' }, ui);
+  assert.ok(!detail.includes('javascript:') && !detail.includes('data:text'));
+  assert.ok(R.renderContact({ intro: 'oi', links: [{ label: 'E-mail', url: 'mailto:a@b.c', icon: 'mail' }] }).includes('href="mailto:a@b.c"'));
+});
