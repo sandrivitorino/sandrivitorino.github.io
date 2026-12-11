@@ -74,10 +74,9 @@
 
   function contactLinks() {
     return [
-      { label: 'GitHub', url: GITHUB, icon: 'github', pending: true },
-      { label: 'LinkedIn', url: '', icon: 'linkedin', pending: true },
-      { label: 'E-mail', url: '', icon: 'mail', pending: true },
-      { label: 'WhatsApp', url: '', icon: 'whatsapp', pending: true },
+      { label: 'E-mail', url: 'mailto:sandrineviturn@gmail.com', icon: 'mail' },
+      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/sandrinevitorino/', icon: 'linkedin' },
+      { label: 'GitHub', url: GITHUB, icon: 'github' },
     ];
   }
 

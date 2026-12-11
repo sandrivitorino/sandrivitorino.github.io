@@ -7,10 +7,9 @@
   <path d="M96 76c0 26 12 44 30 44s30-18 30-44c0-6-1-11-3-15-12 6-30 8-50 2-4 3-7 8-7 13z" fill="#f6f7f9"/>
   <!-- franja -->
   <path d="M98 66c10-14 30-20 52-12" />
-  <!-- óculos -->
-  <rect x="102" y="74" width="20" height="14" rx="6" fill="#f6f7f9"/>
-  <rect x="130" y="74" width="20" height="14" rx="6" fill="#f6f7f9"/>
-  <path d="M122 80h8"/>
+  <!-- olhos -->
+  <circle cx="112" cy="82" r="3.4" fill="#1b1c1f" stroke="none"/>
+  <circle cx="140" cy="82" r="3.4" fill="#1b1c1f" stroke="none"/>
   <!-- sorriso -->
   <path d="M118 102c5 4 11 4 16 0"/>
   <!-- pescoço e corpo -->
