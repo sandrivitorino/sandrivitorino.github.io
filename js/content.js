@@ -64,7 +64,7 @@
         { name: 'Canva', icon: 'palette' },
         { name: 'CapCut', icon: 'video' },
         { name: 'Claude Code', icon: 'sparkle' },
-        { name: 'ChatGPT', icon: 'sparkle' },
+        { name: 'ChatGPT', icon: 'chat' },
       ],
       languages: [
         { name: pt ? 'Português (nativo)' : 'Portuguese (native)', icon: 'globe' },
