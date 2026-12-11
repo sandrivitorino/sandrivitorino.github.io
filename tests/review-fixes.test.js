@@ -129,8 +129,8 @@ test('apresentação sem "estudante": formada em Engenharia de Software', () => 
   assert.ok(!/student|graduating/i.test(en) && /graduate/i.test(en));
 });
 
-test('o cartão de e-mail mostra o endereço e há aviso de "copiado"', () => {
+test('o cartão de e-mail mantém a frase e há aviso de "copiado"', () => {
   const c = require('../js/content.js');
-  assert.equal(c.pt.contact.links[0].hint, 'sandrineviturn@gmail.com');
+  assert.equal(c.pt.contact.links[0].hint, 'Me conte sua ideia ou proposta');
   assert.ok(c.pt.ui.emailCopied && c.en.ui.emailCopied);
 });
