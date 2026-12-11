@@ -30,6 +30,10 @@ Você só precisa do **Chrome ou do Edge** no computador.
 
 > Fechou o editor sem salvar? Nada muda. O site só muda quando você salva **e** publica.
 
+### Apresentação com ou sem vidro
+
+Em **Cores e sombras**, a opção **"Apresentação dentro do cartão de vidro (como era antes)"** liga e desliga o efeito de vidro só na apresentação, lá no topo. Marque, salve e publique para voltar ao visual antigo. Para quem usa Git, a versão antiga completa também está guardada no marcador `versao-com-vidro`.
+
 ### Imagens (capas de projeto)
 
 Coloque a imagem numa pasta dentro de `assets/img/` (por exemplo `assets/img/worklog/tela.png`) e escreva esse caminho no campo **Capa** do projeto, **com o nome exatamente igual**, maiúsculas e minúsculas incluídas (`tela.PNG` é diferente de `tela.png` no site publicado). O editor confere isso ao salvar. Ao publicar, **envie a imagem primeiro** e depois o `content.js` (passo 2.4).

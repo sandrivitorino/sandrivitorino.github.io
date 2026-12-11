@@ -303,7 +303,10 @@
         P.THEME_KEYS.map(function (k) { return colorRow(m[0], k); }).join('') +
         '<button type="button" class="btn add" data-restore="' + m[0] + '">Restaurar padrão do ' + m[1].toLowerCase() + '</button></div>';
     }).join('');
-    return sec('theme', 'Cores e sombras',
+    var glassId = bind([['meta', 'heroGlass']], { checkbox: true });
+    var glass = '<div class="row"><label class="check"><input type="checkbox" data-bind="' + glassId + '"' +
+      (data.meta.heroGlass === true ? ' checked' : '') + '> Apresentação dentro do cartão de vidro (como era antes)</label></div>';
+    return sec('theme', 'Cores e sombras', glass +
       '<p class="hint">A barrinha ao lado de cada cor controla a transparência (100% = cor cheia). Use "Escuro / Claro" acima da prévia para ver cada modo.</p>' + body);
   }
 

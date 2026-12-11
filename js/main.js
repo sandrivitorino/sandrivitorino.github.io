@@ -158,15 +158,15 @@
     placeCaret('live');
     await sleep(250);
     var segs = P.segments(t.p2);
-    for (var s = 0; s < segs.length; s++) {
+    var total = segs.reduce(function (n, s) { return n + s.text.length; }, 0);
+    var typed = document.createElement('span');
+    hero.live.textContent = '';
+    hero.live.appendChild(typed);
+    hero.live.appendChild(hero.caret);
+    for (var c = 1; c <= total; c++) {
       if (run !== hero.run) return;
-      var node = segs[s].bold ? document.createElement('strong') : document.createTextNode('');
-      hero.live.insertBefore(node, hero.caret);
-      for (var c = 0; c < segs[s].text.length; c++) {
-        if (run !== hero.run) return;
-        if (segs[s].bold) node.textContent += segs[s].text[c]; else node.data += segs[s].text[c];
-        await sleep(24 + Math.random() * 22);
-      }
+      typed.innerHTML = P.typedHtml(segs, c);
+      await sleep(12 + Math.random() * 14);
     }
     if (run === hero.run) hero.caret.classList.remove('typing');
   }
@@ -218,6 +218,7 @@
     var ui = lang.ui;
 
     root.lang = P.htmlLang(state.lang);
+    document.getElementById('hero').classList.toggle('glass', C.meta.heroGlass === true);
     document.title = C.meta.name + ' · ' + ui.title;
     document.querySelectorAll('[data-ui]').forEach(function (el) { el.textContent = ui[el.getAttribute('data-ui')]; });
     document.querySelectorAll('.lang-switch').forEach(function (el) { el.setAttribute('aria-label', ui.languageLabel); });

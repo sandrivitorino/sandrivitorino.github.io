@@ -34,3 +34,11 @@ test('prévia do editor só aceita conteúdo do próprio endereço ou de arquivo
   const main = fs.readFileSync(path.join(root, 'js', 'main.js'), 'utf8');
   assert.ok(main.includes("event.origin !== window.location.origin"));
 });
+
+test('apresentação com ou sem vidro segue a opção meta.heroGlass', () => {
+  const main = fs.readFileSync(path.join(root, 'js', 'main.js'), 'utf8');
+  assert.ok(main.includes("classList.toggle('glass', C.meta.heroGlass === true)"));
+  const editor = fs.readFileSync(path.join(root, 'editor', 'editor.js'), 'utf8');
+  assert.ok(editor.includes("['meta', 'heroGlass']"));
+  assert.equal(typeof require('../js/content.js').meta.heroGlass, 'boolean');
+});

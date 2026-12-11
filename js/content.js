@@ -63,7 +63,8 @@
         { name: 'Photoshop', icon: 'image' },
         { name: 'Canva', icon: 'palette' },
         { name: 'CapCut', icon: 'video' },
-        { name: 'Figma', icon: 'palette', pending: true },
+        { name: 'Claude Code', icon: 'sparkle' },
+        { name: 'ChatGPT', icon: 'sparkle' },
       ],
       languages: [
         { name: pt ? 'Português (nativo)' : 'Portuguese (native)', icon: 'globe' },
@@ -81,7 +82,8 @@
   }
 
   var CONTENT = {
-    meta: { name: 'Sandrine Vitorino', githubUrl: GITHUB },
+    // heroGlass: true deixa a apresentação dentro do cartão de vidro (como era antes); false, direto no fundo.
+    meta: { name: 'Sandrine Vitorino', githubUrl: GITHUB, heroGlass: false },
 
     // Cores do site. O editar.html muda estes valores; "blur" é a força do desfoque do vidro.
     theme: {

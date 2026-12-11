@@ -24,3 +24,13 @@ test('juntando os trechos sai o texto sem os ** dos parágrafos reais', () => {
     }
   }
 });
+
+const { typedHtml } = require('../js/hero-typing.js');
+
+test('os primeiros N caracteres viram HTML com o negrito no lugar certo', () => {
+  const segs = segments('Meu o **Caderninho**, <ok>');
+  assert.equal(typedHtml(segs, 1), 'M');
+  assert.equal(typedHtml(segs, 8), 'Meu o <strong>Ca</strong>');
+  assert.equal(typedHtml(segs, 100), 'Meu o <strong>Caderninho</strong>, &lt;ok&gt;');
+  assert.equal(typedHtml(segs, 0), '');
+});
