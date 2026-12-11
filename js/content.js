@@ -252,7 +252,7 @@
         { title: 'Bacharelado em Engenharia de Software', provider: null, period: 'Conclusão em dez/2026', status: 'Em curso' },
         { title: 'Java COMPLETO — Programação Orientada a Objetos', provider: 'Nélio Alves · Udemy', period: null, status: 'Concluído' },
         { title: 'Curso de Front-end (HTML, CSS, JavaScript)', provider: 'Gustavo Guanabara · Curso em Vídeo (YouTube)', period: '2022–2023', status: null },
-        { title: 'Google UX Design', provider: 'Google · Coursera', period: null, status: 'Cursado; certificado não emitido' },
+        { title: 'Google UX e UI Design', provider: 'Google · Coursera', period: null, status: 'Cursado; certificado não emitido' },
       ],
       contact: {
         intro: 'Estou buscando vagas júnior e trainee em desenvolvimento e em outras áreas de TI. Se você tem um comércio e quer um sistema que resolva um problema do dia a dia, também quero conversar.',
@@ -408,7 +408,7 @@
         { title: 'B.Sc. in Software Engineering', provider: null, period: 'Graduating Dec 2026', status: 'In progress' },
         { title: 'Java COMPLETO — Object-Oriented Programming', provider: 'Nélio Alves · Udemy', period: null, status: 'Completed' },
         { title: 'Front-end course (HTML, CSS, JavaScript)', provider: 'Gustavo Guanabara · Curso em Vídeo (YouTube)', period: '2022–2023', status: null },
-        { title: 'Google UX Design', provider: 'Google · Coursera', period: null, status: 'Completed coursework; certificate not issued' },
+        { title: 'Google UX & UI Design', provider: 'Google · Coursera', period: null, status: 'Completed coursework; certificate not issued' },
       ],
       contact: {
         intro: "I'm looking for junior and trainee roles in software development and other IT areas. If you run a small business and want software that solves an everyday problem, I'd love to talk too.",
