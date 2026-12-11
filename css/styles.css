@@ -60,6 +60,11 @@ a { color: inherit; }
   padding: 7px 10px; border-radius: 999px; transition: color .3s var(--ease), background-color .3s var(--ease);
 }
 .nav a:hover, .nav a:focus-visible { color: var(--strong); background: var(--glass); }
+/* Seção em que a pessoa está: o link fica destacado. O nome só fica em destaque no começo da página. */
+.nav a[aria-current="true"] { color: var(--strong); background: var(--glass-strong); font-weight: 700; }
+.topbar .name { transition: color .3s var(--ease); }
+.topbar.in-section .name { color: var(--muted); }
+.topbar.in-section .name:hover, .topbar.in-section .name:focus-visible { color: var(--strong); }
 .icon-btn.menu-btn { display: none; }
 .block, #top { scroll-margin-top: 84px; }
 /* PT | EN: contorno que separa do menu e pílula branca no idioma escolhido (preta no modo claro). */

@@ -95,7 +95,34 @@
     wrap.addEventListener('scroll', function () { updateFades(wrap); }, { passive: true });
   });
 
+  // ---------- Seção atual na barra ----------
+  // Ao rolar, destaca na barra a seção que está sendo lida (no celular, dentro do menu também).
+  var spyIds = ['skills', 'projects', 'experience', 'education', 'contact'];
+  var spyTicking = false;
+  function updateSpy() {
+    spyTicking = false;
+    var sections = spyIds.map(function (id) { return document.getElementById(id); })
+      .filter(function (el) { return el && !el.hidden; })
+      .map(function (el) { return { id: el.id, top: el.getBoundingClientRect().top + window.scrollY }; });
+    var line = window.scrollY + window.innerHeight * 0.35;
+    var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    var current = P.pickSection(sections, line, atBottom && window.scrollY > 0);
+    document.querySelectorAll('.nav a[data-scroll]').forEach(function (a) {
+      if (a.getAttribute('data-scroll') === current) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    var bar = document.querySelector('.topbar');
+    if (bar) bar.classList.toggle('in-section', !!current);
+  }
+  function requestSpy() {
+    if (spyTicking) return;
+    spyTicking = true;
+    requestAnimationFrame(updateSpy);
+  }
+  window.addEventListener('scroll', requestSpy, { passive: true });
+
   function moveAll() {
+    requestSpy();
     moveIndicator('skills'); moveIndicator('projects'); moveThumbs();
     centerActive('skills', false); centerActive('projects', false);
   }
@@ -274,6 +301,7 @@
     nav.innerHTML = ['skills', 'projects', 'experience', 'education', 'contact']
       .filter(function (id) { return !document.getElementById(id).hidden; })
       .map(function (id) { return '<a href="#' + id + '" data-scroll="' + id + '">' + P.escapeHtml(ui.nav[id]) + '</a>'; }).join('');
+    requestSpy(); // a barra foi refeita (ex.: troca de idioma): marca de novo a seção atual
 
     renderDetail();
     moveThumbs();
