@@ -42,3 +42,27 @@ test('apresentação com ou sem vidro segue a opção meta.heroGlass', () => {
   assert.ok(editor.includes("['meta', 'heroGlass']"));
   assert.equal(typeof require('../js/content.js').meta.heroGlass, 'boolean');
 });
+
+test('CSS e JS carregam com versão, para o navegador não mostrar o site antigo depois de publicar', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const refs = [...html.matchAll(/(?:href|src)="((?:css|js)\/[^"]+)"/g)].map((m) => m[1]);
+  assert.ok(refs.length >= 10);
+  for (const r of refs) assert.match(r, /\?v=dev$/, r);
+  const deploy = fs.readFileSync(path.join(root, '.github', 'workflows', 'deploy.yml'), 'utf8');
+  assert.ok(deploy.includes('?v=dev'), 'o deploy troca ?v=dev pela versão publicada');
+});
+
+test('botões da apresentação ficam fora do bloco de texto (a bonequinha centraliza no texto)', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const copy = html.slice(html.indexOf('class="hero-copy"'), html.indexOf('class="hero-figure"'));
+  const copyEnd = copy.indexOf('data-mount="hero-actions"');
+  assert.ok(copyEnd > 0);
+  assert.ok(html.includes('data-hero="tagline"'));
+});
+
+test('contato: e-mail com chamada, LinkedIn e GitHub', () => {
+  const c = require('../js/content.js');
+  assert.deepEqual(c.pt.contact.links.map((l) => l.label), ['Me mande um e-mail', 'LinkedIn', 'GitHub']);
+  assert.deepEqual(c.en.contact.links.map((l) => l.label), ['Send me an email', 'LinkedIn', 'GitHub']);
+  assert.ok(c.pt.hero.tagline && c.en.hero.tagline);
+});

@@ -29,6 +29,7 @@
     ['pt', 'en'].forEach(function (lang) {
       var c = content[lang], seen = {};
       need(c.hero, 'greeting', lang + '.hero');
+      need(c.hero, 'tagline', lang + '.hero');
       if (c.hero && c.hero.illustration) need(c.hero.illustration, 'alt', lang + '.hero.illustration');
       (c.hero && c.hero.paragraphs || []).forEach(function (p, i) { if (isBlank(p)) problems.push('Campo vazio: ' + lang + '.hero.paragraphs[' + i + ']'); });
       (function walkUi(node, at) {

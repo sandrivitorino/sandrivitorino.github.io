@@ -110,3 +110,9 @@ test('texto de botão ou título da interface vazio é problema', () => {
   c.en.ui.tabs.skills.tools = ' ';
   assert.ok(has(validateContent(c), 'en.ui.tabs.skills.tools'));
 });
+
+test('linha "o que eu faço" abaixo do nome não pode ficar vazia', () => {
+  const c = copy();
+  c.pt.hero.tagline = ' ';
+  assert.ok(has(validateContent(c), 'pt.hero.tagline'));
+});

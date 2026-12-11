@@ -160,6 +160,7 @@
     return sec('hero', 'Apresentação',
       '<p class="hint">Para destacar palavras, coloque-as entre duas estrelas: <code>**Java e Spring Boot**</code>.</p>' +
       pair('Saudação (é digitada na tela)', ['hero', 'greeting']) +
+      pair('O que você faz (linha logo abaixo do nome)', ['hero', 'tagline']) +
       pair('1º parágrafo (aparece fixo)', ['hero', 'paragraphs', 0], { multi: true, rows: 4 }) +
       pair('2º parágrafo (é escrito na tela)', ['hero', 'paragraphs', 1], { multi: true, rows: 5 }) +
       pair('Descrição do bonequinho (para leitores de tela)', ['hero', 'illustration', 'alt']));

@@ -82,6 +82,7 @@
   var hero = {
     greet: document.querySelector('[data-hero="greet"]'),
     greetGhost: document.querySelector('[data-hero="greet-ghost"]'),
+    tagline: document.querySelector('[data-hero="tagline"]'),
     p1: document.querySelector('[data-hero="p1"]'),
     ghost: document.querySelector('[data-hero="ghost"]'),
     live: document.querySelector('[data-hero="live"]'),
@@ -100,9 +101,11 @@
   function heroBase() {
     var t = heroTexts();
     mount('hero-sr').innerHTML = '<h2>' + P.escapeHtml(t.greeting) + '</h2>' +
+      '<p>' + P.escapeHtml(L().hero.tagline || '') + '</p>' +
       L().hero.paragraphs.map(function (p) { return '<p>' + P.richText(p) + '</p>'; }).join('');
     mount('hero-alt').textContent = L().hero.illustration.alt;
     // O "slot" invisível no fim reserva a largura do cursor: ele pode pousar ali sem empurrar a linha.
+    hero.tagline.textContent = L().hero.tagline || '';
     hero.greetGhost.textContent = t.greeting;
     hero.greetGhost.insertAdjacentHTML('beforeend', CARET_SLOT);
     hero.p1.innerHTML = P.richText(t.p1) + CARET_SLOT;

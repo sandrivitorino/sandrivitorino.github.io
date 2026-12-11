@@ -83,7 +83,7 @@ a { color: inherit; }
 
 /* ---------- Apresentação ---------- */
 /* A apresentação fica direto sobre o fundo, sem o cartão de vidro. */
-.hero { display: grid; grid-template-columns: 1fr 230px; gap: 28px; align-items: center; padding: 8px 0 0; }
+.hero { display: grid; grid-template-columns: 1fr 230px; gap: 8px 28px; align-items: center; padding: 8px 0 0; }
 .hero.glass { padding: 32px; }
 .greet { display: grid; font-family: var(--mono); font-weight: 700; font-size: 24px; color: var(--strong); margin: 0 0 12px; }
 .greet > span { grid-area: 1 / 1; }
@@ -97,7 +97,11 @@ a { color: inherit; }
 .caret { display: inline-block; width: .5em; height: 1.1em; margin-left: 2px; vertical-align: -.18em; background: var(--strong); animation: blink 1.05s steps(1) infinite; }
 .caret.typing { animation: none; }
 @keyframes blink { 50% { opacity: 0; } }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+/* Texto e botões na coluna da esquerda; a bonequinha fica no meio da altura do texto (entre os parágrafos). */
+.hero-copy { grid-column: 1; grid-row: 1; }
+.hero-actions { grid-column: 1; grid-row: 2; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.hero-figure { grid-column: 2; grid-row: 1; align-self: center; }
+.tagline { margin: -6px 0 16px; font-family: var(--mono); font-size: 14px; color: var(--muted); }
 .hero-figure { margin: 0; justify-self: center; color: var(--ill); }
 .hero-figure svg { display: block; width: 230px; height: auto; }
 
@@ -243,9 +247,12 @@ dialog.detail.closing::backdrop { animation: fade-out .25s var(--ease) forwards;
 @media (max-width: 720px) {
   .page { padding-top: 96px; }
   .page-title { font-size: 34px; margin-bottom: 24px; }
-  .hero { grid-template-columns: 1fr; padding: 0; }
+  .hero { grid-template-columns: 1fr; padding: 0; gap: 18px; }
   .hero.glass { padding: 24px 20px; }
-  .hero-figure { grid-row: 1; justify-self: start; }
+  .hero-figure { grid-column: 1; grid-row: 1; justify-self: start; }
+  .hero-copy { grid-row: 2; }
+  .hero-actions { grid-row: 3; }
+  .tagline { font-size: 13px; }
   .hero-figure svg { width: 150px; }
   .greet { font-size: 20px; }
   .topbar .name { display: none; }

@@ -1,8 +1,7 @@
 <!-- Cópia de referência; a página usa a versão inline do index.html, que muda de cor com o tema. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" stroke="#1b1c1f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
   <!-- cabelo atrás -->
-  <path d="M84 84c-6-30 12-54 38-56 28-2 46 18 44 46-1 14 4 26 10 34-10 4-22 2-30-6" fill="#1b1c1f"/>
-  <path d="M84 84c-4 16-2 30 6 40 6-6 8-16 8-26" fill="#1b1c1f"/>
+  <path d="M78 122c-8-46 2-94 48-94s56 48 48 94c-7 5-17 5-22 0V84H100v38c-5 5-15 5-22 0z" fill="#1b1c1f"/>
   <!-- rosto -->
   <path d="M96 76c0 26 12 44 30 44s30-18 30-44c0-6-1-11-3-15-12 6-30 8-50 2-4 3-7 8-7 13z" fill="#f6f7f9"/>
   <!-- franja -->

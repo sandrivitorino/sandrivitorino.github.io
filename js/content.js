@@ -73,9 +73,9 @@
     };
   }
 
-  function contactLinks() {
+  function contactLinks(pt) {
     return [
-      { label: 'E-mail', url: 'mailto:sandrineviturn@gmail.com', icon: 'mail' },
+      { label: pt ? 'Me mande um e-mail' : 'Send me an email', url: 'mailto:sandrineviturn@gmail.com', icon: 'mail' },
       { label: 'LinkedIn', url: 'https://www.linkedin.com/in/sandrinevitorino/', icon: 'linkedin' },
       { label: 'GitHub', url: GITHUB, icon: 'github' },
     ];
@@ -133,6 +133,7 @@
       },
       hero: {
         greeting: 'Olá, eu sou Sandrine.',
+        tagline: 'Desenvolvedora back-end · Java e Spring Boot',
         paragraphs: [
           'Sou estudante de **Engenharia de Software** (formatura em dezembro de 2026) e crio **sistemas que resolvem problemas reais de pequenos comércios**.',
           'Meu projeto principal, o **Caderninho**, substituiu o caderno de fiado do açougue da minha família: faz as contas, avisa quem vence no dia e cobra pelo WhatsApp em dois toques. Trabalho principalmente com **Java e Spring Boot**.',
@@ -251,7 +252,7 @@
       ],
       contact: {
         intro: 'Estou buscando vagas júnior e trainee em desenvolvimento e em outras áreas de TI. Se você tem um comércio e quer um sistema que resolva um problema do dia a dia, também quero conversar.',
-        links: contactLinks(),
+        links: contactLinks(true),
       },
     },
 
@@ -285,6 +286,7 @@
       },
       hero: {
         greeting: "Hi, I'm Sandrine.",
+        tagline: 'Back-end developer · Java and Spring Boot',
         paragraphs: [
           "I'm a **Software Engineering** student (graduating December 2026) who builds **software that solves real problems for small businesses**.",
           "My main project, **Caderninho**, replaced the paper store-credit notebook at my family's butcher shop: it does the math, flags who is due today, and sends payment reminders over WhatsApp in two taps. I work mainly with **Java and Spring Boot**.",
@@ -403,7 +405,7 @@
       ],
       contact: {
         intro: "I'm looking for junior and trainee roles in software development and other IT areas. If you run a small business and want software that solves an everyday problem, I'd love to talk too.",
-        links: contactLinks(),
+        links: contactLinks(false),
       },
     },
   };

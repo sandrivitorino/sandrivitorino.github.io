@@ -81,6 +81,7 @@
       },
       "hero": {
         "greeting": "Olá, eu sou Sandrine.",
+      "tagline": "Desenvolvedora back-end",
         "paragraphs": [
           "Sou estudante de **Engenharia de Software** (formatura em dezembro de 2026) e crio **sistemas que resolvem problemas reais de pequenos comércios**.",
           "Meu projeto principal, o **Caderninho**, substituiu o caderno de fiado do açougue da minha família: faz as contas, avisa quem vence no dia e cobra pelo WhatsApp em dois toques. Trabalho principalmente com **Java e Spring Boot**."
@@ -723,6 +724,7 @@
       },
       "hero": {
         "greeting": "Hi, I'm Sandrine.",
+      "tagline": "Back-end developer",
         "paragraphs": [
           "I'm a **Software Engineering** student (graduating December 2026) who builds **software that solves real problems for small businesses**.",
           "My main project, **Caderninho**, replaced the paper store-credit notebook at my family's butcher shop: it does the math, flags who is due today, and sends payment reminders over WhatsApp in two taps. I work mainly with **Java and Spring Boot**."
