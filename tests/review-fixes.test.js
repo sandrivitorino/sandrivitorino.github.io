@@ -132,5 +132,5 @@ test('apresentação sem "estudante": formada em Engenharia de Software', () => 
 test('o cartão de e-mail mantém a frase e há aviso de "copiado"', () => {
   const c = require('../js/content.js');
   assert.equal(c.pt.contact.links[0].hint, 'Me conte sua ideia ou proposta');
-  assert.ok(c.pt.ui.emailCopied && c.en.ui.emailCopied);
+  for (const lang of ['pt', 'en']) for (const k of ['copy', 'copied', 'openEmail']) assert.ok(c[lang].ui[k], lang + '.ui.' + k);
 });

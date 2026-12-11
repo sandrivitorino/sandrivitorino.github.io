@@ -106,18 +106,28 @@ test('link que não é https:// nem mailto: nunca vira href', () => {
 });
 
 test('contato vira cartão com nome e frase', () => {
-  const html = R.renderContact({ intro: 'oi', links: [{ label: 'E-mail', hint: 'Me mande <sua> ideia', url: 'mailto:a@b.c', icon: 'mail' }] });
+  const html = R.renderContact({ intro: 'oi', links: [{ label: 'LinkedIn', hint: 'Me mande <sua> ideia', url: 'https://linkedin.com/in/x', icon: 'linkedin' }] });
   assert.ok(html.includes('class="contact-card"'));
-  assert.ok(html.includes('<span class="cc-label">E-mail</span>'));
+  assert.ok(html.includes('<span class="cc-label">LinkedIn</span>'));
   assert.ok(html.includes('<span class="cc-hint">Me mande &lt;sua&gt; ideia</span>'));
 });
 
-test('e-mail abre direto (sem nova aba) e leva o endereço para copiar', () => {
-  const html = R.renderContact({ intro: 'oi', links: [{ label: 'E-mail', url: 'mailto:a@b.c', icon: 'mail' }, { label: 'GitHub', url: 'https://github.com/x', icon: 'github' }] });
-  const mail = html.split('</a>')[0];
+test('cartão de e-mail abre ao tocar: mostra o endereço, Copiar e Abrir e-mail', () => {
+  const ui = { copy: 'Copiar', openEmail: 'Abrir e-mail' };
+  const html = R.renderContact({ intro: 'oi', links: [{ label: 'E-mail', hint: 'frase', url: 'mailto:a@b.c', icon: 'mail' }, { label: 'GitHub', url: 'https://github.com/x', icon: 'github' }] }, ui);
+  const [mail, rest] = html.split('class="contact-card" href="https://github.com/x"');
+  assert.ok(mail.includes('<button type="button" class="contact-card cx-toggle" aria-expanded="false"'));
+  assert.ok(mail.includes('class="cx-panel"') && mail.includes('data-open="false"'));
+  assert.ok(mail.includes('<span class="cx-addr">a@b.c</span>'));
+  assert.ok(mail.includes('data-copy="a@b.c"') && mail.includes('>Copiar<'));
+  assert.ok(mail.includes('href="mailto:a@b.c"') && mail.includes('>Abrir e-mail<'));
   assert.ok(!mail.includes('target="_blank"'));
-  assert.ok(mail.includes('data-copy="a@b.c"'));
-  assert.ok(html.split('</a>')[1].includes('target="_blank"'));
+  assert.ok(rest.includes('target="_blank"'));
+});
+
+test('cartões de contato têm a mesma largura (grade com colunas iguais)', () => {
+  const css = require('fs').readFileSync(require('path').join(__dirname, '..', 'css', 'styles.css'), 'utf8');
+  assert.ok(/\.contact-links \{[^}]*grid-template-columns: repeat\(3, 1fr\)/.test(css));
 });
 
 test('na formação, o status fica à direita também no celular', () => {

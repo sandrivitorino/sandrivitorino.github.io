@@ -293,7 +293,7 @@
     document.getElementById('experience').hidden = P.visible(lang.experience).length === 0;
     mount('education').innerHTML = P.renderEducation(lang.education);
     document.getElementById('education').hidden = P.visible(lang.education).length === 0;
-    mount('contact').innerHTML = P.renderContact(lang.contact);
+    mount('contact').innerHTML = P.renderContact(lang.contact, ui);
 
     // Menu da barra de cima: só as seções que aparecem na página.
     var nav = mount('nav');
@@ -344,24 +344,26 @@
   }
 
   // ---------- Cliques e teclado ----------
-  // Toque no cartão de e-mail: além de abrir o app de e-mail, copia o endereço.
-  // Assim funciona para quem usa Gmail, Outlook etc., mesmo se o app de e-mail do celular não estiver configurado.
-  var toastTimer;
-  function showToast(text) {
-    var t = document.querySelector('.toast');
-    if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
-    t.textContent = text;
-    t.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
-  }
+  // Cartão de e-mail: tocar abre/fecha; "Copiar" copia o endereço e mostra "Copiado" por um instante.
   document.addEventListener('click', function (event) {
-    var copy = event.target.closest('[data-copy]');
-    if (!copy || !navigator.clipboard) return;
-    var address = copy.getAttribute('data-copy');
-    navigator.clipboard.writeText(address).then(function () {
-      showToast(L().ui.emailCopied + ': ' + address);
-    }, function () {});
+    var head = event.target.closest('.cx-toggle');
+    if (head) {
+      var panel = document.getElementById(head.getAttribute('aria-controls'));
+      var open = head.getAttribute('aria-expanded') !== 'true';
+      head.setAttribute('aria-expanded', String(open));
+      if (panel) panel.setAttribute('data-open', String(open));
+      return;
+    }
+    var btn = event.target.closest('[data-copy]');
+    if (!btn) return;
+    var label = btn.querySelector('span');
+    var done = function () {
+      btn.classList.add('done');
+      label.textContent = L().ui.copied;
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function () { btn.classList.remove('done'); label.textContent = L().ui.copy; }, 1800);
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(btn.getAttribute('data-copy')).then(done, function () {});
   });
 
   document.addEventListener('click', function (event) {

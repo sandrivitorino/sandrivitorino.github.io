@@ -30,6 +30,9 @@
     sparkle: '<path d="M8 2v12M2 8h12M3.8 3.8l8.4 8.4M12.2 3.8l-8.4 8.4"/>',
     grid: '<rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/>',
     wrench: '<path d="M10 2.5a3.5 3.5 0 0 0-3.3 4.6L2.5 11.3a1.5 1.5 0 0 0 2.2 2.2l4.2-4.2A3.5 3.5 0 0 0 13.5 6l-2 .5-2-2 .5-2z"/>',
+    copy: '<rect x="5.5" y="5.5" width="8" height="8" rx="1.8"/><path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5"/>',
+    check: '<path d="m3.5 8.5 3 3 6-7"/>',
+    chevron: '<path d="m4 6 4 4 4-4"/>',
     external: '<path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M12 9.5v3a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3"/>',
   };
 

@@ -243,10 +243,9 @@ a { color: inherit; }
 .contact { padding: clamp(18px, 4.5vw, 26px); }
 .contact p { margin: 0 0 18px; max-width: 520px; }
 .contact p:last-child { margin-bottom: 0; }
-/* Contatos: cartões do mesmo tamanho, lado a lado; no celular, um embaixo do outro. */
-/* Cartões compactos: do tamanho do conteúdo, centralizados; no celular, um embaixo do outro. */
-.contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-@media (max-width: 560px) { .contact-card { flex: 1 1 100%; } }
+/* Contatos: três cartões sempre do MESMO tamanho e altura, lado a lado; em telas estreitas, um embaixo do outro. */
+.contact-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+@media (max-width: 760px) { .contact-links { grid-template-columns: 1fr; } }
 .contact-card {
   display: flex; align-items: center; gap: 10px; padding: 9px 14px 9px 12px; border-radius: 14px; text-decoration: none;
   color: var(--strong); background: var(--glass); border: 1px solid var(--glass-border);
@@ -256,14 +255,38 @@ a { color: inherit; }
 .contact-card { -webkit-user-select: none; user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
 @media (hover: hover) { .contact-card:hover { transform: translateY(-2px); background: var(--glass-strong); } }
 .contact-card:active { transform: scale(.98); background: var(--glass-strong); }
-/* Aviso rápido embaixo da tela (ex.: "E-mail copiado"). */
-.toast {
-  position: fixed; left: 50%; bottom: 22px; z-index: 40; transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
-  font-family: var(--mono); font-size: 12.5px; color: var(--strong); padding: 9px 14px; border-radius: 999px; text-align: center; max-width: calc(100vw - 32px);
-  background: var(--glass-solid); border: 1px solid var(--glass-border); box-shadow: var(--shadow);
-  transition: opacity .3s var(--ease), transform .4s var(--ease-spring);
+/* E-mail: o cartão fica destacado e abre uma faixa embaixo dos cartões com o endereço, "Copiar" e "Abrir e-mail".
+   No computador a faixa ocupa a fileira toda; no celular aparece logo abaixo do cartão de e-mail. */
+.cx-toggle { width: 100%; font: inherit; text-align: left; cursor: pointer; }
+.cx-toggle[aria-expanded="true"] { background: var(--glass-strong); border-color: rgba(255,255,255,.22); }
+[data-theme="light"] .cx-toggle[aria-expanded="true"] { border-color: rgba(0,0,0,.18); }
+.cx-chev { margin-left: auto; padding-left: 6px; display: grid; color: var(--muted); transition: transform .4s var(--ease-spring); }
+.cx-toggle[aria-expanded="true"] .cx-chev { transform: rotate(180deg); }
+.cx-panel {
+  grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-rows: 0fr; margin-top: -8px;
+  transition: grid-template-rows .45s var(--ease), margin-top .45s var(--ease);
 }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.cx-panel[data-open="true"] { grid-template-rows: 1fr; margin-top: 0; }
+@media (max-width: 760px) { .cx-panel { grid-row: auto; } }
+.cx-inner { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility 0s .45s; }
+.cx-panel[data-open="true"] .cx-inner { visibility: visible; transition: visibility 0s 0s; }
+.cx-inner > div {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px 10px 14px;
+  border-radius: 14px; background: var(--glass); border: 1px solid var(--glass-border);
+}
+.cx-inner > div > .icon { color: var(--muted); }
+.cx-addr { font-family: var(--mono); font-size: 13px; color: var(--strong); -webkit-user-select: all; user-select: all; overflow-wrap: anywhere; }
+.cx-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.cx-btn {
+  display: inline-flex; align-items: center; gap: 6px; font: inherit; font-family: var(--mono); font-size: 12px; font-weight: 700;
+  padding: 6px 11px; border-radius: 999px; cursor: pointer; text-decoration: none; touch-action: manipulation;
+  color: var(--strong); background: var(--glass); border: 1px solid var(--glass-border);
+  transition: background-color .3s var(--ease), color .3s var(--ease), transform .35s var(--ease-spring);
+}
+.cx-btn:active { transform: scale(.95); }
+.cx-btn.primary { background: var(--strong); color: var(--bg); border-color: var(--strong); }
+.cx-btn.done { background: var(--strong); color: var(--bg); }
+.cx-btn .icon { width: 14px; height: 14px; }
 .contact-card .icon { color: var(--strong); width: 17px; height: 17px; }
 .cc-text { display: flex; flex-direction: column; min-width: 0; }
 .cc-label { font-family: var(--mono); font-weight: 700; font-size: 13px; }

@@ -130,22 +130,32 @@
     '</ul>';
   }
 
-  function renderContact(contact) {
+  // Cartões de contato: ícone, nome (E-mail, LinkedIn...) e uma frase curta.
+  // LinkedIn e GitHub abrem direto. O e-mail abre o cartão e mostra o endereço com "Copiar" e
+  // "Abrir e-mail": funciona para quem usa Gmail, Outlook etc., mesmo sem app de e-mail configurado.
+  function renderContact(contact, ui) {
+    ui = ui || {};
     var links = P.visible(contact.links).filter(function (l) { return safeUrl(l.url); });
+    var n = 0;
     return '<p>' + esc(contact.intro) + '</p>' +
       (links.length
         ? '<div class="contact-links">' + links.map(function (l) {
-            // Cartão: ícone, nome (E-mail, LinkedIn...) e uma frase curta de chamada.
-            // E-mail abre direto o app de e-mail (sem nova aba, que deixava lento no iPhone)
-            // e leva o endereço em data-copy, para ser copiado ao tocar.
             var url = safeUrl(l.url);
-            var isMail = url.indexOf('mailto:') === 0;
-            var attrs = isMail
-              ? ' data-copy="' + esc(url.slice(7).split('?')[0]) + '"'
-              : ' target="_blank" rel="noopener"';
-            return '<a class="contact-card" href="' + esc(url) + '"' + attrs + '>' + P.icon(l.icon, 22) +
-              '<span class="cc-text"><span class="cc-label">' + esc(l.label) + '</span>' +
-              (l.hint ? '<span class="cc-hint">' + esc(l.hint) + '</span>' : '') + '</span></a>';
+            var text = P.icon(l.icon, 22) + '<span class="cc-text"><span class="cc-label">' + esc(l.label) + '</span>' +
+              (l.hint ? '<span class="cc-hint">' + esc(l.hint) + '</span>' : '') + '</span>';
+            if (url.indexOf('mailto:') !== 0) {
+              return '<a class="contact-card" href="' + esc(url) + '" target="_blank" rel="noopener">' + text + '</a>';
+            }
+            var address = url.slice(7).split('?')[0];
+            var id = 'cx-' + (n++);
+            // O cartão continua igual aos outros; a faixa com o endereço abre embaixo da fileira.
+            return '<button type="button" class="contact-card cx-toggle" aria-expanded="false" aria-controls="' + id + '">' + text +
+              '<span class="cx-chev">' + P.icon('chevron', 14) + '</span></button>' +
+              '<div class="cx-panel" id="' + id + '" data-open="false"><div class="cx-inner"><div>' +
+              P.icon('mail', 16) + '<span class="cx-addr">' + esc(address) + '</span><div class="cx-actions">' +
+              '<button type="button" class="cx-btn" data-copy="' + esc(address) + '">' + P.icon('copy', 14) + '<span>' + esc(ui.copy || 'Copiar') + '</span></button>' +
+              '<a class="cx-btn primary" href="' + esc(url) + '">' + P.icon('external', 14) + '<span>' + esc(ui.openEmail || 'Abrir e-mail') + '</span></a>' +
+              '</div></div></div></div>';
           }).join('') + '</div>'
         : '');
   }
