@@ -74,7 +74,31 @@
     });
   }
 
-  function moveAll() { moveIndicator('skills'); moveIndicator('projects'); moveThumbs(); }
+  // Abas em carrossel: marca de que lado ainda tem abas escondidas (a borda esmaece).
+  function updateFades(wrap) {
+    var max = wrap.scrollWidth - wrap.clientWidth;
+    wrap.classList.toggle('more-left', wrap.scrollLeft > 2);
+    wrap.classList.toggle('more-right', wrap.scrollLeft < max - 2);
+  }
+  // Rola as abas para a escolhida ficar no meio (no celular, nada fica cortado).
+  function centerActive(group, smooth) {
+    var wrap = document.querySelector('[data-tabs="' + group + '"]');
+    if (!wrap) return;
+    var active = wrap.querySelector('[aria-selected="true"]');
+    if (active && wrap.scrollWidth > wrap.clientWidth) {
+      var left = active.offsetLeft - (wrap.clientWidth - active.offsetWidth) / 2;
+      wrap.scrollTo({ left: Math.max(0, left), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+    }
+    updateFades(wrap);
+  }
+  document.querySelectorAll('.tabs-wrap').forEach(function (wrap) {
+    wrap.addEventListener('scroll', function () { updateFades(wrap); }, { passive: true });
+  });
+
+  function moveAll() {
+    moveIndicator('skills'); moveIndicator('projects'); moveThumbs();
+    centerActive('skills', false); centerActive('projects', false);
+  }
 
   // ---------- Apresentação (opção E) ----------
   // 1º parágrafo e botões aparecem na hora. A saudação é digitada; o cursor pisca no fim do 1º parágrafo,
@@ -208,7 +232,7 @@
       void panel.offsetWidth; // reinicia a animação
       panel.classList.add('panel-swap');
     }
-    requestAnimationFrame(function () { moveIndicator(group); });
+    requestAnimationFrame(function () { moveIndicator(group); centerActive(group, animate); });
   }
 
   function renderDetail() {

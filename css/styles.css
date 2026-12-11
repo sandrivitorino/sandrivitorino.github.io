@@ -150,6 +150,16 @@ a { color: inherit; }
 /* ---------- Abas estilo controle segmentado ---------- */
 .tabs-wrap { position: relative; display: inline-flex; padding: 4px; border-radius: 999px; margin-bottom: 16px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .tabs-wrap::-webkit-scrollbar { display: none; }
+/* Abas que não cabem na tela: deslizam com o dedo (como um carrossel), param certinho em cada aba
+   e esmaecem na borda do lado em que ainda tem mais, para mostrar que dá para arrastar. */
+.tabs-wrap { scroll-snap-type: x proximity; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scroll-padding: 0 24px; }
+.tabs-wrap .tab { scroll-snap-align: center; }
+.tabs-wrap.more-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); }
+.tabs-wrap.more-left { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 44px), transparent); }
+.tabs-wrap.more-left.more-right {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 44px, #000 calc(100% - 44px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 44px, #000 calc(100% - 44px), transparent);
+}
 .tabs { display: flex; gap: 2px; position: relative; z-index: 1; }
 .tab {
   display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
@@ -304,8 +314,9 @@ dialog.detail.closing::backdrop { animation: fade-out .25s var(--ease) forwards;
   .detail-body { padding: 0 20px 28px; }
 }
 @media (max-width: 560px) {
-  .skill-card { flex-basis: 130px; min-width: 0; font-size: 12.5px; padding: 10px 12px; gap: 8px; }
-  .skill-card span { white-space: normal; overflow-wrap: anywhere; }
+  .skill-card { flex-basis: 130px; min-width: auto; font-size: 12.5px; padding: 10px 12px; gap: 8px; }
+  /* Quebra só entre palavras: o cartão nunca fica mais estreito que a maior palavra (nada de ")" sozinho). */
+  .skill-card span { white-space: normal; overflow-wrap: normal; }
   .skill-card .icon { width: 16px; height: 16px; }
   .btn { font-size: 12.5px; padding: 9px 14px; }
   .btn .icon { width: 15px; height: 15px; }

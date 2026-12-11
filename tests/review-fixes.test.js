@@ -83,3 +83,11 @@ test('barra de cima: menu das seções, sol no escuro e lua no claro, opção se
   const editor = fs.readFileSync(path.join(root, 'editor', 'editor.js'), 'utf8');
   assert.ok(editor.includes("['meta', 'codeComments']"));
 });
+
+test('abas que não cabem deslizam com o dedo, mostram que tem mais e centralizam a escolhida', () => {
+  const css = fs.readFileSync(path.join(root, 'css', 'styles.css'), 'utf8');
+  assert.ok(css.includes('.tabs-wrap.more-right') && css.includes('.tabs-wrap.more-left'));
+  assert.ok(css.includes('scroll-snap-type: x'));
+  const main = fs.readFileSync(path.join(root, 'js', 'main.js'), 'utf8');
+  assert.ok(main.includes('function updateFades(') && main.includes('function centerActive('));
+});
