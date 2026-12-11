@@ -111,3 +111,13 @@ test('Worklog mostra o código e o site no ar', () => {
     assert.equal(w.demoUrl, 'https://worklog-sv13.onrender.com/');
   }
 });
+
+test('Worklog tem capa com a tela inicial, e a imagem existe', () => {
+  const c = require('../js/content.js');
+  for (const lang of ['pt', 'en']) {
+    const w = c[lang].projects.find((p) => p.id === 'worklog');
+    assert.equal(w.cover.src, 'assets/img/worklog/inicio.png');
+    assert.ok(w.cover.alt);
+  }
+  assert.ok(fs.existsSync(path.join(root, 'assets', 'img', 'worklog', 'inicio.png')));
+});

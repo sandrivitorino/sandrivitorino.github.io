@@ -175,7 +175,7 @@
           result: 'Dias de estudo sem código também viram histórico no GitHub',
           tags: ['Java', 'Spring Boot', 'GitHub API', 'Gemini'],
           icon: 'folder',
-          cover: null,
+          cover: { src: 'assets/img/worklog/inicio.png', alt: 'Tela inicial do Worklog: registros do dia e o resumo publicado no GitHub' },
           problem: 'Quem estuda programação todo dia nem sempre escreve código: tem dia de leitura, de aula, de reunião. O histórico do GitHub fica vazio e o que foi aprendido se perde.',
           solution: 'Você registra numa frase o que fez no dia. No fim do dia, uma IA (Gemini) transforma os registros num resumo curto; você revisa, e o Worklog publica o arquivo no seu repositório do GitHub, com você como autor do commit. Começou como um bot de Telegram pessoal e virou um serviço web.',
           decisions: [
@@ -331,7 +331,7 @@
           result: 'Study days without code still show up on GitHub',
           tags: ['Java', 'Spring Boot', 'GitHub API', 'Gemini'],
           icon: 'folder',
-          cover: null,
+          cover: { src: 'assets/img/worklog/inicio.png', alt: 'Worklog start page: the day\'s entries and the summary published to GitHub' },
           problem: "People who study programming every day don't always write code: some days are reading, classes or meetings. Their GitHub history stays empty and what they learned gets lost.",
           solution: 'You log what you did in one sentence. At the end of the day, AI (Gemini) turns the entries into a short summary; you review it, and Worklog publishes the file to your GitHub repository with you as the commit author. It started as a personal Telegram bot and grew into a web service.',
           decisions: [
