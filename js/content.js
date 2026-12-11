@@ -249,7 +249,7 @@
         },
       ],
       education: [
-        { title: 'Bacharelado em Engenharia de Software', provider: null, period: 'Conclusão em dez/2026', status: 'Em curso' },
+        { title: 'Bacharelado em Engenharia de Software', provider: null, period: 'dez/2026', status: 'Concluído' },
         { title: 'Java COMPLETO — Programação Orientada a Objetos', provider: 'Nélio Alves · Udemy', period: null, status: 'Concluído' },
         { title: 'Curso de Front-end (HTML, CSS, JavaScript)', provider: 'Gustavo Guanabara · Curso em Vídeo (YouTube)', period: '2022–2023', status: 'Concluído' },
         { title: 'Google UX/UI Design', provider: 'Google · Coursera', period: null, status: 'Concluído' },
@@ -405,7 +405,7 @@
         },
       ],
       education: [
-        { title: 'B.Sc. in Software Engineering', provider: null, period: 'Graduating Dec 2026', status: 'In progress' },
+        { title: 'B.Sc. in Software Engineering', provider: null, period: 'Dec 2026', status: 'Completed' },
         { title: 'Java COMPLETO — Object-Oriented Programming', provider: 'Nélio Alves · Udemy', period: null, status: 'Completed' },
         { title: 'Front-end course (HTML, CSS, JavaScript)', provider: 'Gustavo Guanabara · Curso em Vídeo (YouTube)', period: '2022–2023', status: 'Completed' },
         { title: 'Google UX/UI Design', provider: 'Google · Coursera', period: null, status: 'Completed' },

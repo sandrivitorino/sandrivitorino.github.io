@@ -239,19 +239,20 @@ a { color: inherit; }
 .contact p { margin: 0 0 18px; max-width: 520px; }
 .contact p:last-child { margin-bottom: 0; }
 /* Contatos: cartões do mesmo tamanho, lado a lado; no celular, um embaixo do outro. */
-.contact-links { display: grid; grid-template-columns: 1fr; gap: 10px; }
-@media (min-width: 760px) { .contact-links { grid-template-columns: repeat(3, 1fr); } }
+/* Cartões compactos: do tamanho do conteúdo, centralizados; no celular, um embaixo do outro. */
+.contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+@media (max-width: 560px) { .contact-card { flex: 1 1 100%; } }
 .contact-card {
-  display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; text-decoration: none;
+  display: flex; align-items: center; gap: 10px; padding: 9px 14px 9px 12px; border-radius: 14px; text-decoration: none;
   color: var(--strong); background: var(--glass); border: 1px solid var(--glass-border);
   transition: transform .35s var(--ease-spring), background-color .3s var(--ease), border-color .3s var(--ease);
 }
 .contact-card:hover { transform: translateY(-2px); background: var(--glass-strong); }
 .contact-card:active { transform: scale(.98); }
-.contact-card .icon { color: var(--strong); }
+.contact-card .icon { color: var(--strong); width: 17px; height: 17px; }
 .cc-text { display: flex; flex-direction: column; min-width: 0; }
-.cc-label { font-family: var(--mono); font-weight: 700; font-size: 14px; }
-.cc-hint { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.cc-label { font-family: var(--mono); font-weight: 700; font-size: 13px; }
+.cc-hint { font-size: 12px; color: var(--muted); line-height: 1.35; }
 .footer { text-align: center; font-family: var(--mono); font-size: 12px; color: var(--muted); padding: 60px 24px 48px; }
 .footer p { margin: 0; }
 
