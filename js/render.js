@@ -135,7 +135,10 @@
     return '<p>' + esc(contact.intro) + '</p>' +
       (links.length
         ? '<div class="contact-links">' + links.map(function (l) {
-            return '<a class="btn btn-secondary" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + P.icon(l.icon) + '<span>' + esc(l.label) + '</span></a>';
+            // Cartão: ícone, nome (E-mail, LinkedIn...) e uma frase curta de chamada.
+            return '<a class="contact-card" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + P.icon(l.icon, 22) +
+              '<span class="cc-text"><span class="cc-label">' + esc(l.label) + '</span>' +
+              (l.hint ? '<span class="cc-hint">' + esc(l.hint) + '</span>' : '') + '</span></a>';
           }).join('') + '</div>'
         : '');
   }

@@ -60,10 +60,11 @@ test('botões da apresentação ficam fora do bloco de texto (a bonequinha centr
   assert.ok(html.includes('data-hero="tagline"'));
 });
 
-test('contato: e-mail com chamada, LinkedIn e GitHub', () => {
+test('contato: e-mail, LinkedIn e GitHub, cada um com uma frase', () => {
   const c = require('../js/content.js');
-  assert.deepEqual(c.pt.contact.links.map((l) => l.label), ['Me mande um e-mail', 'LinkedIn', 'GitHub']);
-  assert.deepEqual(c.en.contact.links.map((l) => l.label), ['Send me an email', 'LinkedIn', 'GitHub']);
+  assert.deepEqual(c.pt.contact.links.map((l) => l.label), ['E-mail', 'LinkedIn', 'GitHub']);
+  assert.deepEqual(c.en.contact.links.map((l) => l.label), ['Email', 'LinkedIn', 'GitHub']);
+  for (const lang of ['pt', 'en']) for (const l of c[lang].contact.links) assert.ok(l.hint, 'frase do contato: ' + l.label);
   assert.ok(c.pt.hero.tagline && c.en.hero.tagline);
 });
 

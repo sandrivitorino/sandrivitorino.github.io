@@ -104,3 +104,10 @@ test('link que não é https:// nem mailto: nunca vira href', () => {
   assert.ok(!detail.includes('javascript:') && !detail.includes('data:text'));
   assert.ok(R.renderContact({ intro: 'oi', links: [{ label: 'E-mail', url: 'mailto:a@b.c', icon: 'mail' }] }).includes('href="mailto:a@b.c"'));
 });
+
+test('contato vira cartão com nome e frase', () => {
+  const html = R.renderContact({ intro: 'oi', links: [{ label: 'E-mail', hint: 'Me mande <sua> ideia', url: 'mailto:a@b.c', icon: 'mail' }] });
+  assert.ok(html.includes('class="contact-card"'));
+  assert.ok(html.includes('<span class="cc-label">E-mail</span>'));
+  assert.ok(html.includes('<span class="cc-hint">Me mande &lt;sua&gt; ideia</span>'));
+});

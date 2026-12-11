@@ -75,9 +75,9 @@
 
   function contactLinks(pt) {
     return [
-      { label: pt ? 'Me mande um e-mail' : 'Send me an email', url: 'mailto:sandrineviturn@gmail.com', icon: 'mail' },
-      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/sandrinevitorino/', icon: 'linkedin' },
-      { label: 'GitHub', url: GITHUB, icon: 'github' },
+      { label: pt ? 'E-mail' : 'Email', hint: pt ? 'Me conte sua ideia ou vaga' : 'Tell me about your idea or role', url: 'mailto:sandrineviturn@gmail.com', icon: 'mail' },
+      { label: 'LinkedIn', hint: pt ? 'Vamos nos conectar' : "Let's connect", url: 'https://www.linkedin.com/in/sandrinevitorino/', icon: 'linkedin' },
+      { label: 'GitHub', hint: pt ? 'Veja o código dos meus projetos' : 'See the code behind my projects', url: GITHUB, icon: 'github' },
     ];
   }
 

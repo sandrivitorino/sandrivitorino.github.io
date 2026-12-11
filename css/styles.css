@@ -97,15 +97,16 @@ a { color: inherit; }
 .no-comments .comment { display: none; }
 
 /* ---------- Página ---------- */
-.page { max-width: calc(var(--width) + 48px); margin: 0 auto; padding: 120px 24px 40px; }
+/* Tamanhos fluidos (clamp): crescem e diminuem junto com a tela, sem saltos entre celular, tablet e computador. */
+.page { max-width: calc(var(--width) + 48px); margin: 0 auto; padding: clamp(92px, 12vw, 120px) clamp(16px, 4.5vw, 24px) 40px; }
 .comment { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-bottom: 4px; }
-.page-title { font-family: var(--mono); font-weight: 700; font-size: 44px; line-height: 1.1; letter-spacing: -.02em; color: var(--strong); margin: 0 0 36px; }
+.page-title { font-family: var(--mono); font-weight: 700; font-size: clamp(30px, 5vw + 12px, 44px); line-height: 1.1; letter-spacing: -.02em; color: var(--strong); margin: 0 0 clamp(22px, 4vw, 36px); }
 
 /* ---------- Apresentação ---------- */
 /* A apresentação fica direto sobre o fundo, sem o cartão de vidro. */
 .hero { display: grid; grid-template-columns: 1fr 230px; gap: 8px 28px; align-items: center; padding: 8px 0 0; }
 .hero.glass { padding: 32px; }
-.greet { display: grid; font-family: var(--mono); font-weight: 700; font-size: 24px; color: var(--strong); margin: 0 0 12px; }
+.greet { display: grid; font-family: var(--mono); font-weight: 700; font-size: clamp(19px, 1.6vw + 13px, 24px); color: var(--strong); margin: 0 0 12px; }
 .greet > span { grid-area: 1 / 1; }
 .greet .ghost { visibility: hidden; }
 .typed p { margin: 0 0 12px; }
@@ -139,8 +140,8 @@ a { color: inherit; }
 .btn-secondary:hover { background: var(--glass-strong); }
 
 /* ---------- Seções ---------- */
-.block { margin-top: 84px; scroll-margin-top: 80px; }
-.block-title { font-family: var(--mono); font-weight: 700; font-size: 26px; color: var(--strong); margin: 0 0 16px; letter-spacing: -.01em; }
+.block { margin-top: clamp(56px, 9vw, 84px); scroll-margin-top: 80px; }
+.block-title { font-family: var(--mono); font-weight: 700; font-size: clamp(21px, 1.6vw + 15px, 26px); color: var(--strong); margin: 0 0 16px; letter-spacing: -.01em; }
 
 /* Revelar ao rolar (só quando o JavaScript liga a classe "motion" no <html>) */
 .motion .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
@@ -207,7 +208,7 @@ a { color: inherit; }
 .project-card--banner .project-summary { font-size: 14.5px; }
 
 /* ---------- Experiência e formação ---------- */
-.exp-item, .edu-list { padding: 24px 26px; }
+.exp-item, .edu-list { padding: clamp(18px, 4vw, 24px) clamp(18px, 4.5vw, 26px); }
 .exp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .exp-head h3 { font-family: var(--mono); font-size: 18px; color: var(--strong); margin: 0; }
 .exp-head .muted { font-family: var(--mono); font-size: 13px; }
@@ -224,10 +225,23 @@ a { color: inherit; }
 .edu-main .muted { font-size: 13.5px; }
 .edu-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 13px; text-align: right; }
 
-.contact { padding: 26px; }
+.contact { padding: clamp(18px, 4.5vw, 26px); }
 .contact p { margin: 0 0 18px; max-width: 520px; }
 .contact p:last-child { margin-bottom: 0; }
-.contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+/* Contatos: cartões do mesmo tamanho, lado a lado; no celular, um embaixo do outro. */
+.contact-links { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 760px) { .contact-links { grid-template-columns: repeat(3, 1fr); } }
+.contact-card {
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; text-decoration: none;
+  color: var(--strong); background: var(--glass); border: 1px solid var(--glass-border);
+  transition: transform .35s var(--ease-spring), background-color .3s var(--ease), border-color .3s var(--ease);
+}
+.contact-card:hover { transform: translateY(-2px); background: var(--glass-strong); }
+.contact-card:active { transform: scale(.98); }
+.contact-card .icon { color: var(--strong); }
+.cc-text { display: flex; flex-direction: column; min-width: 0; }
+.cc-label { font-family: var(--mono); font-weight: 700; font-size: 14px; }
+.cc-hint { font-size: 13px; color: var(--muted); line-height: 1.35; }
 .footer { text-align: center; font-family: var(--mono); font-size: 12px; color: var(--muted); padding: 60px 24px 48px; }
 .footer p { margin: 0; }
 
@@ -251,7 +265,7 @@ dialog.detail.closing::backdrop { animation: fade-out .25s var(--ease) forwards;
 .detail-bar { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; padding: 12px; }
 .detail-body { padding: 0 36px 36px; }
 .detail-cover { width: 100%; max-height: 300px; object-fit: cover; object-position: top; border-radius: 14px; margin-bottom: 20px; }
-.detail-title { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 30px; color: var(--strong); margin: 0 0 8px; }
+.detail-title { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: clamp(22px, 2.5vw + 14px, 30px); color: var(--strong); margin: 0 0 8px; }
 .detail-summary { margin: 0 0 6px; }
 .detail-body > .tags { margin: 12px 0 4px; }
 .detail-section { margin-top: 24px; }
@@ -265,16 +279,13 @@ dialog.detail.closing::backdrop { animation: fade-out .25s var(--ease) forwards;
 
 /* ---------- Celular ---------- */
 @media (max-width: 720px) {
-  .page { padding-top: 96px; }
-  .page-title { font-size: 34px; margin-bottom: 24px; }
   .hero { grid-template-columns: 1fr; padding: 0; gap: 18px; }
   .hero.glass { padding: 24px 20px; }
   .hero-figure { grid-column: 1; grid-row: 1; justify-self: start; }
   .hero-copy { grid-row: 2; }
   .hero-actions { grid-row: 3; }
   .tagline { font-size: 13px; }
-  .hero-figure svg { width: 150px; }
-  .greet { font-size: 20px; }
+  .hero-figure svg { width: clamp(118px, 36vw, 150px); }
   .topbar .name { display: none; }
 }
 /* Barra apertada: o nome sai antes de os links não caberem. */
@@ -291,11 +302,8 @@ dialog.detail.closing::backdrop { animation: fade-out .25s var(--ease) forwards;
   .topbar.open .nav { opacity: 1; transform: none; pointer-events: auto; }
   .nav a { font-size: 14px; padding: 11px 14px; }
   .detail-body { padding: 0 20px 28px; }
-  .detail-title { font-size: 24px; }
 }
 @media (max-width: 560px) {
-  .page { padding-left: 16px; padding-right: 16px; }
-  .block { margin-top: 64px; }
   .skill-card { flex-basis: 130px; min-width: 0; font-size: 12.5px; padding: 10px 12px; gap: 8px; }
   .skill-card span { white-space: normal; overflow-wrap: anywhere; }
   .skill-card .icon { width: 16px; height: 16px; }
@@ -312,7 +320,6 @@ dialog.detail.closing::backdrop { animation: fade-out .25s var(--ease) forwards;
   .project-card--banner .project-summary { font-size: 13.5px; }
   .edu-item { flex-direction: column; align-items: flex-start; }
   .edu-meta { flex-direction: row; align-items: center; padding-left: 28px; }
-  .exp-item, .edu-list, .contact { padding: 20px; }
   dialog.detail { width: calc(100vw - 28px); max-height: calc(100vh - 28px); }
 }
 @media (prefers-reduced-motion: reduce) {

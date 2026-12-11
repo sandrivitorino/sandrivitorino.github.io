@@ -152,7 +152,7 @@
     experience: function () { return { org: '', role: '', roleDetail: null, period: '', bullets: [] }; },
     bullet: function () { return { text: '' }; },
     education: function () { return { title: '', provider: null, period: null, status: null }; },
-    link: function () { return { label: '', url: '', icon: 'globe' }; },
+    link: function () { return { label: '', hint: '', url: '', icon: 'globe' }; },
   };
 
   // ---------- Seções ----------
@@ -256,6 +256,7 @@
       var s = ['contact', 'links', i];
       return item('link-' + i, l.label, ops(['contact', 'links'], i, list.length),
         pair('Nome do botão', s.concat('label'), { rerender: true }) +
+        pair('Frase curta abaixo do nome (ex.: Vamos nos conectar)', s.concat('hint')) +
         shared('Endereço (https://... ou mailto:seu@email)', s.concat('url'), { placeholder: 'https://' }) +
         '<div class="row"><div class="label">Ícone</div>' + iconPick(s.concat('icon')) + ' ' + hidden(s) + '</div>');
     }).join('');
