@@ -62,6 +62,7 @@ a { color: inherit; }
 .nav a:hover, .nav a:focus-visible { color: var(--strong); background: var(--glass); }
 .icon-btn.menu-btn { display: none; }
 .block, #top { scroll-margin-top: 84px; }
+/* PT | EN: contorno que separa do menu e pílula branca no idioma escolhido (preta no modo claro). */
 .seg { position: relative; display: flex; padding: 3px; border-radius: 999px; background: var(--glass); }
 .seg button {
   position: relative; z-index: 1; font: inherit; font-family: var(--mono); font-size: 12px;
@@ -75,6 +76,12 @@ a { color: inherit; }
   background: var(--glass-strong); box-shadow: inset 0 1px 0 var(--glass-highlight), 0 2px 8px rgba(0,0,0,.15);
   transition: left .45s var(--ease-spring), width .45s var(--ease-spring);
 }
+.lang-switch { box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); margin-left: 6px; }
+[data-theme="light"] .lang-switch { box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
+.lang-switch .thumb { background: #f5f5f7; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.lang-switch button[aria-pressed="true"] { color: #0a0a0b; font-weight: 700; }
+[data-theme="light"] .lang-switch .thumb { background: #111113; }
+[data-theme="light"] .lang-switch button[aria-pressed="true"] { color: #fff; }
 .icon-btn {
   display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; padding: 0;
   color: var(--strong); background: var(--glass); border: 0; cursor: pointer;
@@ -217,8 +224,8 @@ a { color: inherit; }
 .edu-main .muted { font-size: 13.5px; }
 .edu-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 13px; text-align: right; }
 
-.contact { padding: 26px; text-align: center; }
-.contact p { margin: 0 auto 18px; max-width: 560px; }
+.contact { padding: 26px; }
+.contact p { margin: 0 0 18px; max-width: 520px; }
 .contact p:last-child { margin-bottom: 0; }
 .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .footer { text-align: center; font-family: var(--mono); font-size: 12px; color: var(--muted); padding: 60px 24px 48px; }
