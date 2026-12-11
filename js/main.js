@@ -344,6 +344,26 @@
   }
 
   // ---------- Cliques e teclado ----------
+  // Toque no cartão de e-mail: além de abrir o app de e-mail, copia o endereço.
+  // Assim funciona para quem usa Gmail, Outlook etc., mesmo se o app de e-mail do celular não estiver configurado.
+  var toastTimer;
+  function showToast(text) {
+    var t = document.querySelector('.toast');
+    if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = text;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+  document.addEventListener('click', function (event) {
+    var copy = event.target.closest('[data-copy]');
+    if (!copy || !navigator.clipboard) return;
+    var address = copy.getAttribute('data-copy');
+    navigator.clipboard.writeText(address).then(function () {
+      showToast(L().ui.emailCopied + ': ' + address);
+    }, function () {});
+  });
+
   document.addEventListener('click', function (event) {
     var langBtn = event.target.closest('[data-lang]');
     if (langBtn) return setLang(langBtn.getAttribute('data-lang'));

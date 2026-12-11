@@ -121,3 +121,16 @@ test('Worklog tem capa com a tela inicial, e a imagem existe', () => {
   }
   assert.ok(fs.existsSync(path.join(root, 'assets', 'img', 'worklog', 'inicio.png')));
 });
+
+test('apresentação sem "estudante": formada em Engenharia de Software', () => {
+  const c = require('../js/content.js');
+  const pt = c.pt.hero.paragraphs.join(' '), en = c.en.hero.paragraphs.join(' ');
+  assert.ok(!/estudante|formatura/i.test(pt) && /formada/.test(pt));
+  assert.ok(!/student|graduating/i.test(en) && /graduate/i.test(en));
+});
+
+test('o cartão de e-mail mostra o endereço e há aviso de "copiado"', () => {
+  const c = require('../js/content.js');
+  assert.equal(c.pt.contact.links[0].hint, 'sandrineviturn@gmail.com');
+  assert.ok(c.pt.ui.emailCopied && c.en.ui.emailCopied);
+});

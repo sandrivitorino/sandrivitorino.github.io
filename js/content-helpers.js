@@ -9,9 +9,8 @@
     var list = visible(projects);
     if (tab === 'featured') return list.filter(function (p) { return p.featured === true; });
     if (tab === 'studies') return list.filter(function (p) { return p.kind === 'study'; });
-    var main = list.filter(function (p) { return p.kind !== 'study'; });
-    var studies = list.filter(function (p) { return p.kind === 'study'; });
-    return main.concat(studies);
+    // "Todos" = todos os projetos de verdade; os estudos ficam só na aba Estudos.
+    return list.filter(function (p) { return p.kind !== 'study'; });
   }
 
   function isObject(value) { return value !== null && typeof value === 'object' && !Array.isArray(value); }

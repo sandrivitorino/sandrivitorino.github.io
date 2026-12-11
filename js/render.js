@@ -136,7 +136,14 @@
       (links.length
         ? '<div class="contact-links">' + links.map(function (l) {
             // Cartão: ícone, nome (E-mail, LinkedIn...) e uma frase curta de chamada.
-            return '<a class="contact-card" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + P.icon(l.icon, 22) +
+            // E-mail abre direto o app de e-mail (sem nova aba, que deixava lento no iPhone)
+            // e leva o endereço em data-copy, para ser copiado ao tocar.
+            var url = safeUrl(l.url);
+            var isMail = url.indexOf('mailto:') === 0;
+            var attrs = isMail
+              ? ' data-copy="' + esc(url.slice(7).split('?')[0]) + '"'
+              : ' target="_blank" rel="noopener"';
+            return '<a class="contact-card" href="' + esc(url) + '"' + attrs + '>' + P.icon(l.icon, 22) +
               '<span class="cc-text"><span class="cc-label">' + esc(l.label) + '</span>' +
               (l.hint ? '<span class="cc-hint">' + esc(l.hint) + '</span>' : '') + '</span></a>';
           }).join('') + '</div>'

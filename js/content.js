@@ -75,7 +75,7 @@
 
   function contactLinks(pt) {
     return [
-      { label: pt ? 'E-mail' : 'Email', hint: pt ? 'Me conte sua ideia ou proposta' : 'Tell me about your idea or proposal', url: 'mailto:sandrineviturn@gmail.com', icon: 'mail' },
+      { label: pt ? 'E-mail' : 'Email', hint: 'sandrineviturn@gmail.com', url: 'mailto:sandrineviturn@gmail.com', icon: 'mail' },
       { label: 'LinkedIn', hint: pt ? 'Vamos nos conectar' : "Let's connect", url: 'https://www.linkedin.com/in/sandrinevitorino/', icon: 'linkedin' },
       { label: 'GitHub', hint: pt ? 'Veja o código dos meus projetos' : 'See the code behind my projects', url: GITHUB, icon: 'github' },
     ];
@@ -109,6 +109,7 @@
         title: 'Portfólio',
         viewProjects: 'Ver projetos',
         contactMe: 'Fale comigo',
+        emailCopied: 'E-mail copiado',
         skillsTitle: 'Skills',
         projectsTitle: 'Projetos',
         experienceTitle: 'Experiência',
@@ -139,7 +140,7 @@
         greeting: 'Olá, eu sou Sandrine.',
         tagline: 'Desenvolvedora back-end · Java e Spring Boot',
         paragraphs: [
-          'Sou estudante de **Engenharia de Software** (formatura em dezembro de 2026) e crio **sistemas que resolvem problemas reais de pequenos comércios**.',
+          'Transformo problemas reais em **sistemas que funcionam de verdade**. Sou formada em **Engenharia de Software** e crio soluções para **pequenos comércios**.',
           'Meu projeto principal, o **Caderninho**, substituiu o caderno de fiado do açougue da minha família: faz as contas, avisa quem vence no dia e cobra pelo WhatsApp em dois toques. Trabalho principalmente com **Java e Spring Boot**.',
         ],
         illustration: { src: 'assets/img/illustration.svg', alt: 'Ilustração em traço de uma pessoa usando notebook', placeholder: false },
@@ -265,6 +266,7 @@
         title: 'Portfolio',
         viewProjects: 'See projects',
         contactMe: 'Get in touch',
+        emailCopied: 'Email copied',
         skillsTitle: 'Skills',
         projectsTitle: 'Projects',
         experienceTitle: 'Experience',
@@ -295,7 +297,7 @@
         greeting: "Hi, I'm Sandrine.",
         tagline: 'Back-end developer · Java and Spring Boot',
         paragraphs: [
-          "I'm a **Software Engineering** student (graduating December 2026) who builds **software that solves real problems for small businesses**.",
+          "I turn real problems into **software that actually works**. I'm a **Software Engineering** graduate building solutions for **small businesses**.",
           "My main project, **Caderninho**, replaced the paper store-credit notebook at my family's butcher shop: it does the math, flags who is due today, and sends payment reminders over WhatsApp in two taps. I work mainly with **Java and Spring Boot**.",
         ],
         illustration: { src: 'assets/img/illustration.svg', alt: 'Line drawing of a person using a laptop', placeholder: false },

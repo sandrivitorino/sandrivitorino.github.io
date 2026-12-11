@@ -18,8 +18,8 @@ test('aba Destaques mostra só featured visíveis', () => {
   assert.deepEqual(ids(projectsForTab(projects, 'featured')), ['p1']);
 });
 
-test('aba Todos mostra projetos antes de estudos', () => {
-  assert.deepEqual(ids(projectsForTab(projects, 'all')), ['p1', 'p2', 's1']);
+test('aba Todos mostra só os projetos (estudos ficam na aba Estudos)', () => {
+  assert.deepEqual(ids(projectsForTab(projects, 'all')), ['p1', 'p2']);
 });
 
 test('aba Estudos mostra só estudos', () => {

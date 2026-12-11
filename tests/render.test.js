@@ -111,3 +111,16 @@ test('contato vira cartão com nome e frase', () => {
   assert.ok(html.includes('<span class="cc-label">E-mail</span>'));
   assert.ok(html.includes('<span class="cc-hint">Me mande &lt;sua&gt; ideia</span>'));
 });
+
+test('e-mail abre direto (sem nova aba) e leva o endereço para copiar', () => {
+  const html = R.renderContact({ intro: 'oi', links: [{ label: 'E-mail', url: 'mailto:a@b.c', icon: 'mail' }, { label: 'GitHub', url: 'https://github.com/x', icon: 'github' }] });
+  const mail = html.split('</a>')[0];
+  assert.ok(!mail.includes('target="_blank"'));
+  assert.ok(mail.includes('data-copy="a@b.c"'));
+  assert.ok(html.split('</a>')[1].includes('target="_blank"'));
+});
+
+test('na formação, o status fica à direita também no celular', () => {
+  const css = require('fs').readFileSync(require('path').join(__dirname, '..', 'css', 'styles.css'), 'utf8');
+  assert.ok(!/\.edu-item\s*\{\s*flex-direction:\s*column/.test(css));
+});
