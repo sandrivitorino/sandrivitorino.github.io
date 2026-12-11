@@ -307,6 +307,9 @@
     var glassId = bind([['meta', 'heroGlass']], { checkbox: true });
     var glass = '<div class="row"><label class="check"><input type="checkbox" data-bind="' + glassId + '"' +
       (data.meta.heroGlass === true ? ' checked' : '') + '> Apresentação dentro do cartão de vidro (como era antes)</label></div>';
+    var commentsId = bind([['meta', 'codeComments']], { checkbox: true });
+    glass += '<div class="row"><label class="check"><input type="checkbox" data-bind="' + commentsId + '"' +
+      (data.meta.codeComments !== false ? ' checked' : '') + '> Comentários de código acima dos títulos (// skills, // projects…)</label></div>';
     return sec('theme', 'Cores e sombras', glass +
       '<p class="hint">A barrinha ao lado de cada cor controla a transparência (100% = cor cheia). Use "Escuro / Claro" acima da prévia para ver cada modo.</p>' + body);
   }

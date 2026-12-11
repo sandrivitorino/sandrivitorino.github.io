@@ -222,6 +222,8 @@
 
     root.lang = P.htmlLang(state.lang);
     document.getElementById('hero').classList.toggle('glass', C.meta.heroGlass === true);
+    document.body.classList.toggle('no-comments', C.meta.codeComments === false);
+    document.querySelector('[data-menu-toggle]').setAttribute('aria-label', ui.menu);
     document.title = C.meta.name + ' · ' + ui.title;
     document.querySelectorAll('[data-ui]').forEach(function (el) { el.textContent = ui[el.getAttribute('data-ui')]; });
     document.querySelectorAll('.lang-switch').forEach(function (el) { el.setAttribute('aria-label', ui.languageLabel); });
@@ -241,6 +243,13 @@
     mount('education').innerHTML = P.renderEducation(lang.education);
     document.getElementById('education').hidden = P.visible(lang.education).length === 0;
     mount('contact').innerHTML = P.renderContact(lang.contact);
+
+    // Menu da barra de cima: só as seções que aparecem na página.
+    var nav = mount('nav');
+    nav.setAttribute('aria-label', ui.navLabel);
+    nav.innerHTML = ['skills', 'projects', 'experience', 'education', 'contact']
+      .filter(function (id) { return !document.getElementById(id).hidden; })
+      .map(function (id) { return '<a href="#' + id + '" data-scroll="' + id + '">' + P.escapeHtml(ui.nav[id]) + '</a>'; }).join('');
 
     renderDetail();
     moveThumbs();
@@ -302,8 +311,18 @@
 
     if (event.target.closest('[data-close]')) return closeDetail();
 
+    var menuBtn = event.target.closest('[data-menu-toggle]');
+    var bar = document.querySelector('.topbar');
+    if (menuBtn) {
+      var open = !bar.classList.contains('open');
+      bar.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      return;
+    }
+    if (bar.classList.contains('open') && !event.target.closest('.nav')) closeMenu();
     var scrollLink = event.target.closest('[data-scroll]');
     if (scrollLink) {
+      closeMenu();
       var target = document.getElementById(scrollLink.getAttribute('data-scroll'));
       if (target && !target.hidden) {
         event.preventDefault();
@@ -311,6 +330,12 @@
       }
     }
   });
+
+  function closeMenu() {
+    document.querySelector('.topbar').classList.remove('open');
+    document.querySelector('[data-menu-toggle]').setAttribute('aria-expanded', 'false');
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
 
   // Setas, Home e End trocam de aba (padrão de abas acessíveis).
   document.addEventListener('keydown', function (event) {

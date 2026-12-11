@@ -66,3 +66,19 @@ test('contato: e-mail com chamada, LinkedIn e GitHub', () => {
   assert.deepEqual(c.en.contact.links.map((l) => l.label), ['Send me an email', 'LinkedIn', 'GitHub']);
   assert.ok(c.pt.hero.tagline && c.en.hero.tagline);
 });
+
+test('barra de cima: menu das seções, sol no escuro e lua no claro, opção sem comentários', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.ok(html.includes('data-mount="nav"'));
+  assert.ok(html.includes('class="theme-sun"') && html.includes('class="theme-moon"'));
+  assert.ok(html.includes('data-menu-toggle'));
+  const c = require('../js/content.js');
+  for (const lang of ['pt', 'en']) {
+    assert.deepEqual(Object.keys(c[lang].ui.nav), ['skills', 'projects', 'experience', 'education', 'contact']);
+  }
+  assert.equal(typeof c.meta.codeComments, 'boolean');
+  const main = fs.readFileSync(path.join(root, 'js', 'main.js'), 'utf8');
+  assert.ok(main.includes("classList.toggle('no-comments', C.meta.codeComments === false)"));
+  const editor = fs.readFileSync(path.join(root, 'editor', 'editor.js'), 'utf8');
+  assert.ok(editor.includes("['meta', 'codeComments']"));
+});

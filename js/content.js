@@ -83,7 +83,8 @@
 
   var CONTENT = {
     // heroGlass: true deixa a apresentação dentro do cartão de vidro (como era antes); false, direto no fundo.
-    meta: { name: 'Sandrine Vitorino', githubUrl: GITHUB, heroGlass: false },
+    // codeComments: false esconde os comentários de código (// skills, // projects...) acima dos títulos.
+    meta: { name: 'Sandrine Vitorino', githubUrl: GITHUB, heroGlass: false, codeComments: true },
 
     // Cores do site. O editar.html muda estes valores; "blur" é a força do desfoque do vidro.
     theme: {
@@ -126,6 +127,9 @@
         openDetails: 'Ver detalhes',
         languageLabel: 'Idioma',
         themeToggle: 'Alternar modo claro e escuro',
+        navLabel: 'Seções',
+        menu: 'Menu',
+        nav: { skills: 'Skills', projects: 'Projetos', experience: 'Experiência', education: 'Formação', contact: 'Contato' },
         tabs: {
           skills: { backend: 'Back-end', frontend: 'Front-end', tools: 'Ferramentas', languages: 'Idiomas' },
           projects: { featured: 'Destaques', all: 'Todos', studies: 'Estudos' },
@@ -279,6 +283,9 @@
         openDetails: 'View details',
         languageLabel: 'Language',
         themeToggle: 'Switch between light and dark mode',
+        navLabel: 'Sections',
+        menu: 'Menu',
+        nav: { skills: 'Skills', projects: 'Projects', experience: 'Experience', education: 'Education', contact: 'Contact' },
         tabs: {
           skills: { backend: 'Back-end', frontend: 'Front-end', tools: 'Tools', languages: 'Languages' },
           projects: { featured: 'Featured', all: 'All projects', studies: 'Studies' },
