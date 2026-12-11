@@ -186,8 +186,8 @@
             'O arquivo do dia é regenerado inteiro a cada publicação: publicar duas vezes nunca duplica texto.',
           ],
           stack: ['Java', 'Spring Boot', 'Spring Security (OAuth2)', 'PostgreSQL', 'Flyway', 'GitHub Apps API', 'Gemini API', 'GitHub Actions', 'HTML', 'JavaScript'],
-          repoUrl: null,
-          demoUrl: null,
+          repoUrl: GITHUB + '/worklog-web',
+          demoUrl: 'https://worklog-sv13.onrender.com/',
         },
         {
           id: 'delivery-saas', kind: 'project', featured: true, status: 'in-progress',
@@ -342,8 +342,8 @@
             "The day's file is regenerated in full on every publish: publishing twice never duplicates text.",
           ],
           stack: ['Java', 'Spring Boot', 'Spring Security (OAuth2)', 'PostgreSQL', 'Flyway', 'GitHub Apps API', 'Gemini API', 'GitHub Actions', 'HTML', 'JavaScript'],
-          repoUrl: null,
-          demoUrl: null,
+          repoUrl: GITHUB + '/worklog-web',
+          demoUrl: 'https://worklog-sv13.onrender.com/',
         },
         {
           id: 'delivery-saas', kind: 'project', featured: true, status: 'in-progress',

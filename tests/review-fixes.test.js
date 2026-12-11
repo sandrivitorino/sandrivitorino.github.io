@@ -102,3 +102,12 @@ test('Claude Code e ChatGPT têm ícones diferentes (estrela e símbolo da OpenA
   const { ICON_NAMES } = require('../js/icons.js');
   assert.ok(ICON_NAMES.includes('sparkle') && ICON_NAMES.includes('openai'));
 });
+
+test('Worklog mostra o código e o site no ar', () => {
+  const c = require('../js/content.js');
+  for (const lang of ['pt', 'en']) {
+    const w = c[lang].projects.find((p) => p.id === 'worklog');
+    assert.equal(w.repoUrl, 'https://github.com/sandrivitorino/worklog-web');
+    assert.equal(w.demoUrl, 'https://worklog-sv13.onrender.com/');
+  }
+});
